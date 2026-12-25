@@ -345,6 +345,7 @@ const small=[
 ];
 // Pictures for every other list, by the name shown beside them.
 const icons={
+ "And so many more...":"..yyy..yyy../.yy.yyyy.yy./..yyyyyyyy../rrrrryyrrrrr/rrrrryyrrrrr/RRRRRyyRRRRR/.rrrryyrrrr./.rrrryyrrrr./.yyyyyyyyyy./.rrrryyrrrr./.rrrryyrrrr./.RRRRyyRRRR.",
  "Platformers":".yyyyyyyyyy./yoyyyyyyyyoy/yyyyddddyyyy/yyyddyyddyyy/yyyddyyddyyy/yyyyyyyddyyy/yyyyyyddyyyy/yyyyyddyyyyy/yyyyyyyyyyyy/yyyyyddyyyyy/yoyyyyyyyyoy/.oooooooooo.",
  "Sports and parties":"...rr......./...rrrr...../...rrrrrr.../...rrrrrrrr./...rrrrrr.../...rrrr...../...ss......./...ss......./...ss....ww./...ss....ww./gggggggggggg/.GGGGGGGGGG.",
  "Yoshi and Luigi":"....wwww..../...wwwwww.../..wwwggwww../..wwwggwww../.wwwwwwwwww./.wggwwwwggw./.wggwwwwggw./.wwwwggwwww./.wwwwggwwww./..wwwwwwws../...wwwwss.../....ssss....",
@@ -403,7 +404,7 @@ const icons={
  "Star Fox":".....ww...../.....ww...../....wwww..../....wbbw..../....wbbw..../...wwbbww.../b..wwwwww..b/b.swwwwwws.b/bsswwsswwssb/bss.wssw.ssb/b....oo....b/.....yy.....",
  "Tetris":"....pppp..../....pppp..../.....pp...../.....pp...../............/............/bbbb....oooo/bbbb....oooo/bb.rrrrgg.oo/bb.rrrrgg.oo/yyyyrrgggggg/yyyyrrgggggg"
 };
-const also=["Diddy Kong Racing", "Ecco the Dolphin", "Fantastic Dizzy", "Gunstar Heroes", "The Lion King", "The Lost Vikings", "Micro Machines", "Phantasy Star IV", "Rock N’ Roll Racing", "Shinobi III", "SimCity", "Super Monkey Ball Jr.", "Top Gear", "Toy Story", "Zombies Ate My Neighbors"];
+const also=["Diddy Kong Racing", "Ecco the Dolphin", "Fantastic Dizzy", "Gunstar Heroes", "The Lion King", "The Lost Vikings", "Micro Machines", "Phantasy Star IV", "Rock N’ Roll Racing", "Shinobi III", "SimCity", "Super Monkey Ball Jr.", "Top Gear", "Toy Story", "Zombies Ate My Neighbors", "And so many more..."];
 const cart='............/.ssssssssss./.ssssssssss./.spppppppps./.spwwppppps./.spwppppdps./.sppppppdps./.spppppddps./.spppppppps./.ssssssssss./..s.s.s.ss../............';
 const pic=px=>`<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${px.split('/').map((r,j)=>[...r].map((c,i)=>ink[c]?`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ink[c]}"/>`:'').join('')).join('')}</svg>`;
 $('mario').insertAdjacentHTML('afterbegin',pic('.....yy...../.....yy...../....yyyy..../....yyyy..../yyyyyyyyyyyy/.yyydyydyyy./..yydyydyy../...yyyyyy.../..yyyyyyyy../..yyyooyyy../.yyoo..ooyy./.oo......oo.'));
