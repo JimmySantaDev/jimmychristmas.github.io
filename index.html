@@ -78,50 +78,39 @@ button{appearance:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:m
 /* games */
 .games{background:var(--violet);background:#5a33b4}
 .games h2+p{margin-top:16px;color:#ece4ff}
-.games ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}
-.games svg{display:block;width:84px;height:84px;margin-bottom:14px}
-.year{font-size:34px;line-height:1;font-weight:600;color:var(--ice)}
-.games h3{margin:6px 0 4px}
+.games ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 32px}
+.games li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
+.games svg{display:block;width:72px;height:72px}
+.year{font-size:20px;line-height:1;font-weight:600;color:var(--ice)}
+.games h3{margin:3px 0 3px;font-size:20px}
 .games li p{font-size:16px;line-height:1.45;color:#ece4ff}
 
-/* start here */
-.start{background:var(--night)}
+/* the device */
+.start{background:var(--ice);color:var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,96px)}
 dl{margin:28px 0 0}
-dt{font:600 21px/1.25 Fredoka,system-ui,sans-serif;color:var(--ice)}
-dd{margin:2px 0 20px;color:#dcd8fa;max-width:46ch}
+dt{font:600 21px/1.25 Fredoka,system-ui,sans-serif;color:#4a2799}
+dd{margin:2px 0 20px;max-width:46ch}
 dd:last-child{margin-bottom:0}
-.keys div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:13px 0;border-top:1px solid #3a3179}
-.keys div:last-child{border-bottom:1px solid #3a3179}
-.keys dt{color:var(--snow);display:flex;gap:6px;align-items:center;font-size:16px}
+.keys div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:13px 0;border-top:1px solid #7fbfe8}
+.keys div:last-child{border-bottom:1px solid #7fbfe8}
+.keys dt{color:var(--ink);display:flex;gap:6px;align-items:center;font-size:16px}
 .keys dd{margin:0}
-.key{background:#e4dfff;color:var(--ink);border-radius:9px;padding:4px 11px;font-size:15px;font-weight:600;box-shadow:0 3px 0 #8f83cf}
+.key{background:var(--ink);color:#fff;border-radius:9px;padding:4px 11px;font-size:15px;font-weight:600;box-shadow:0 3px 0 #5b4d9c}
 .key.red{background:var(--red);color:#fff;box-shadow:0 3px 0 #7d0d19;border-radius:50%;width:32px;padding:4px 0;text-align:center}
 .key.round{border-radius:50%;width:32px;padding:4px 0;text-align:center}
-
-/* under the hood */
-.hood{background:var(--ice);color:var(--ink)}
-.hood p{margin-top:18px}
-.spec{margin:0}
-.spec div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:12px 0;border-top:2px solid #7fbfe8}
-.spec div:last-child{border-bottom:2px solid #7fbfe8}
-.spec dt{color:var(--ink);font-size:17px}
-.spec dd{margin:0;color:var(--ink)}
-.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.links a{background:var(--ink);color:var(--snow);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px}
-.links a:hover{background:var(--violet)}
 
 footer{background:var(--deep);text-align:center;padding:56px max(5vw,18px) 64px}
 footer img{width:min(420px,78vw);height:auto}
 footer p{margin:22px auto 0;color:var(--lilac)}
+footer .credit{margin-top:4px;font-size:15px}
 
 @media(max-width:860px){
  .hero .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
  .hero p{margin-inline:auto}
- .games ol{grid-template-columns:repeat(2,minmax(0,1fr))}
  .two{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:400px){.keys div{grid-template-columns:132px minmax(0,1fr)}.games ol{column-gap:18px}}
+@media(max-width:400px){.keys div{grid-template-columns:132px minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -155,8 +144,7 @@ footer p{margin:22px auto 0;color:var(--lilac)}
           <ul class="menu" id="menu" hidden>
             <li><a href="#note">A note from Geo</a></li>
             <li><a href="#games">Games</a></li>
-            <li><a href="#start">Start here</a></li>
-            <li><a href="#hood">Under the hood</a></li>
+            <li><a href="#start">How it works</a></li>
           </ul>
         </div></div>
       </div>
@@ -181,72 +169,87 @@ footer p{margin:22px auto 0;color:var(--lilac)}
 </div></section>
 
 <section class="band games" id="games"><div class="in">
-  <h2>From SkiFree to Celeste</h2>
-  <p>A few of the stops along the way. There’s a lot more on the card.</p>
+  <h2>What’s on it</h2>
+  <p>Oldest first, starting in 1991.</p>
   <ol id="list"></ol>
 </div></section>
 
 <section class="band start" id="start"><div class="in two">
   <div>
-    <h2>New to retro? Start here</h2>
+    <h2>Finding your way around</h2>
     <dl>
-      <dt>Emulator</dt><dd>An app that acts like an old console, so that console’s games can run on this one.</dd>
-      <dt>ROM</dt><dd>An old cartridge or disc, saved as a file. An emulator plays it.</dd>
-      <dt>Port</dt><dd>A game made to run directly on this handheld, with no emulator. You’ll find these in the list called Ports.</dd>
-      <dt>JimmyOS</dt><dd>What the whole thing runs on. Yes, it’s named after you.</dd>
+      <dt>Ports</dt><dd>The first list on the main menu. Every game above is in it.</dd>
+      <dt>Recently Played</dt><dd>The quickest way back to whatever you had going.</dd>
+      <dt>Tools</dt><dd>Settings, a file browser, a music player, and Moonlight for streaming games from a PC.</dd>
+      <dt>Wi-Fi</dt><dd>Off to save battery. Switch it on in Settings when you want it.</dd>
+      <dt>Charging</dt><dd>Use the lower USB-C port. The light goes red while it charges.</dd>
     </dl>
   </div>
   <div>
-    <h2>The only buttons to learn</h2>
+    <h2>Buttons worth knowing</h2>
     <dl class="keys">
-      <div><dt><span class="key red">A</span></dt><dd>Open a list or start a game</dd></div>
-      <div><dt><span class="key round">B</span></dt><dd>Go back</dd></div>
-      <div><dt><span class="key">Menu</span>+<span class="key">Start</span></dt><dd>Quit the game. Save inside the game first.</dd></div>
+      <div><dt><span class="key red">A</span><span class="key round">B</span></dt><dd>Open and back. Same places as on your Switch.</dd></div>
+      <div><dt><span class="key">Select</span>+<span class="key">Start</span></dt><dd>Quit a game in Ports. Save in the game first.</dd></div>
+      <div><dt><span class="key">Menu</span></dt><dd>Quick settings, from the main menu</dd></div>
       <div><dt><span class="key">Menu</span>+<span class="key">Vol</span></dt><dd>Screen brightness</dd></div>
       <div><dt>Close the lid</dt><dd>It sleeps. Open it and carry on where you were.</dd></div>
+      <div><dt>Fallout 1 and 2</dt><dd>Left stick moves the cursor, <span class="key">R1</span> clicks</dd></div>
     </dl>
   </div>
-</div></section>
-
-<section class="band hood" id="hood"><div class="in two">
-  <div>
-    <h2>For the electrical engineer</h2>
-    <p>The handheld is a Miyoo Flip. JimmyOS is a custom version of Zlyme, an open-source system built for this one device on mainline Linux.</p>
-    <p>Its developers reverse-engineered the hardware and wrote it all down, including why the power chip kept draining the battery while the thing was switched off. They fixed that.</p>
-    <div class="links"><a href="https://github.com/Zetarancio/Miyoo-Flip-Mainline-Linux-Reverse-Engineering">Read the hardware notes</a><a href="https://github.com/Zetarancio/zlyme">See Zlyme</a></div>
-  </div>
-  <dl class="spec">
-    <div><dt>Chip</dt><dd>Rockchip RK3566, four Cortex-A55 cores</dd></div>
-    <div><dt>Graphics</dt><dd>Mali-G52</dd></div>
-    <div><dt>Memory</dt><dd>1 GB LPDDR4</dd></div>
-    <div><dt>Screen</dt><dd>3.5-inch IPS, 640 × 480</dd></div>
-    <div><dt>Battery</dt><dd>3,000 mAh, with an RK817 power chip</dd></div>
-    <div><dt>Controls</dt><dd>Buttons on GPIO, sticks on a UART</dd></div>
-  </dl>
 </div></section>
 </main>
 
 <footer>
   <img src="jimmyos.webp" width="1400" height="406" alt="JimmyOS" loading="lazy">
   <p>Made for Jimmy by Geo, Christmas 2026</p>
+  <p class="credit">JimmyOS is built on <a href="https://github.com/Zetarancio/zlyme">Zlyme</a>.</p>
 </footer>
 
 <script>
 {
 const $=i=>document.getElementById(i);
 
-// Games: year, name, one line, then a 12 × 12 picture (one character per pixel).
-const ink={w:'#ffffff',i:'#a9dcff',p:'#cdb8ff',d:'#1b1446',r:'#e23a48',g:'#4fc48a',G:'#2a8a63',y:'#ffd35c',o:'#ff9a3d',b:'#3f8cff',n:'#9a6a45',s:'#b9bfd8'};
+// Games: [year, name, one line, picture]. Add one anywhere; the page sorts by year.
+// The picture is 12 rows of 12 characters, one per pixel, using the colours below. Leave it out to get a cartridge.
+const ink={w:'#ffffff',i:'#a9dcff',p:'#cdb8ff',d:'#1b1446',r:'#f04a57',R:'#a81f3a',g:'#4fc48a',G:'#2a8a63',y:'#ffd35c',o:'#ff9a3d',b:'#3f8cff',n:'#9a6a45',s:'#b9bfd8'};
 const games=[
-[1991,'SkiFree','Ski downhill. Watch out for the yeti.','.....ww...../....wggw..../....gggg..../...wwgggw.../...gggggG.../..wwwggggw../..ggggggGG../.wwwgggggww./.gggggggGGG./.....nn...../.....nn...../wwwwwwwwwwww'],
-[1993,'Doom','Demons, shotguns and a lot of doors.','r..........r/rr........rr/.rrrrrrrrrr./.rrrrrrrrrr./.ryyrrrryyr./.rryyrryyrr./.rrrrrrrrrr./.rrrrddrrrr./..rwdwwdwr../..rddddddr../...rwrrwr.../....rrrr....'],
-[1995,'Space Cadet Pinball','The one that came with Windows.','....ssss..../..sswwwsss../..swwwsssss./.sswwssssss./.ssssssssss./.sssssssssd./..ssssssdd../...sssddd.../............/rrrr....rrrr/..rrrr.rrr../....rr.rr...'],
-[1998,'Half-Life','A physicist, a crowbar and a very bad day at work.','.......rrr../......rr.rr./......r...r./......rr..../.......rr.../......rr..../.....rr...../....rr....../...rr......./..rr......../.rrr......../.r.r........'],
-[1998,'Zelda: Ocarina of Time','A sword, a horse and some time travel.','..........ww/.........wis/........wis./.......wis../......wis.../.....wis..../.y..wis...../.yywis....../..yys......./..byyy....../.bb..yy...../bb..........'],
-[2007,'Portal','Two holes and a lot of physics.','..bb....oo../.biib..oyyo./.bddb..oddo./bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/.bddb..oddo./.biib..oyyo./..bb....oo..'],
-[2016,'Stardew Valley','Quit the office. Inherit a farm.','..g..gg..g../..gg.gg.gg../...gggggg.../....gGGg..../...wwwwww.../..wwwwwwpp../..wwwwwwpp../..wwwwwppp../...wwwppp.../....wppp..../.....pp...../......p.....'],
-[2018,'Celeste','Climb a mountain. Fall a lot. Keep going.','.....ww...../....wwww..../....wwii..../...wwwiii.../...wwiiib.../..wwiiibbb../..pwiibbbb../.ppppibbbbb./.pppppbbbbb./ppppppbbbbbb/ppppppbbbbbb/pppppbbbbbbb']];
-$('list').innerHTML=games.map(([y,n,t,px])=>`<li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${px.split('/').map((r,j)=>[...r].map((c,i)=>ink[c]?`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ink[c]}"/>`:'').join('')).join('')}</svg><div class="year">${y}</div><h3>${n}</h3><p>${t}</p></li>`).join('');
+ [1991,"SkiFree","Ski downhill. Watch out for the yeti.",".....ww...../....wggw..../....gggg..../...wwgggw.../...gggggG.../..wwwggggw../..ggggggGG../.wwwgggggww./.gggggggGGG./.....nn...../.....nn...../wwwwwwwwwwww"],
+ [1992,"Wolfenstein 3D","Castle, guards, secret walls.","............/yy.yyyyyy.yy/y..yyyyyy..y/y..ywyyyo..y/yy.ywyyyo.yy/.yyywyyyoyy./...yyyyyo.../....yyyo..../.....yo...../.....yo...../...yyyyoo.../...yyyyoo..."],
+ [1993,"Doom","Demons, shotguns and a lot of doors.","r..........r/rr........rr/.rrrrrrrrrr./.rrrrrrrrrr./.ryyrrrryyr./.rryyrryyrr./.rrrrrrrrrr./.rrrrddrrrr./..rwdwwdwr../..rddddddr../...rwrrwr.../....rrrr...."],
+ [1995,"Space Cadet Pinball","The one that came with Windows.","....ssss..../..sswwwsss../..swwwsssss./.sswwssssss./.ssssssssss./.sssssssssd./..ssssssdd../...sssddd.../............/rrrr....rrrr/..rrrr.rrr../....rr.rr..."],
+ [1995,"Lode Runner Online","Grab the gold, dig holes, outrun the monks.","n..n......../nnnn......../n..n......../nnnn...yyy../n..n..ywyyo./nnnn..yyyyo./n..n...ooo../nnnn......../ssss.sss.sss/dssd.ssd.dss/ssss.sss.sss/dsds.dss.ssd"],
+ [1996,"Duke Nukem 3D","Aliens, one-liners and a jetpack.","...yyyyyy.../..yyyyyyyy../.yddyyyyddy./yddddyyddddy/ydddyyyydddy/yyyyyddyyyyy/yyyyyddyyyyy/yyyyyyyyyyyy/yyyyddddyyyy/.yyddddddyy./..yyddddyy../...yyyyyy..."],
+ [1996,"Quake","Dark castles, nailguns, no mercy.",".....o....../....oo....../....oyo...../...oyyo...../...oywyo..../...oywyo..../....oyo...../...nnnnn..../....nsn...../....nnn...../.....n....../.....n......"],
+ [1996,"Super Mario 64","Jump into the paintings, collect the stars.",".....yy...../.....yy...../....yyyy..../....yyyy..../yyyyyyyyyyyy/.yyydyydyyy./..yydyydyy../...yyyyyy.../..yyyyyyyy../..yyyooyyy../.yyoo..ooyy./.oo......oo."],
+ [1997,"Diablo","One town, one dungeon, all the way down.",".....rr...../....rrrr..../...rwrrrr.../...wrrrrr.../..rwrrrrRR../..rrrrrrRR../..rrrrrrRR../..rrrrrRRR../...rrrrRR.../...rrrRRR.../....rRRR..../.....RR....."],
+ [1997,"Mario Kart 64","Banana peels, shells and grudges.","........nn../........ny../........yy../.......yyy../.......yyo../......yyyo../.....yyyyo../....yyyyo.../..yyyyyoo.../.yyyyyoo..../nyyyooo...../.nooo......."],
+ [1997,"Star Fox 64","Do a barrel roll.",".....ww...../.....ww...../....wwww..../....wbbw..../....wbbw..../...wwbbww.../b..wwwwww..b/b.swwwwwws.b/bsswwsswwssb/bss.wssw.ssb/b....oo....b/.....yy....."],
+ [1997,"Fallout","Leave the vault. Try to survive.","...ssssss.../..s.ssss.s../.ssrrrrrrss./s.rrwwwwrr.s/ssrwwrrwwrss/ssrwrrrrrrss/ssrwrrrrrrss/ssrwwrrwwrss/s.rrwwwwrr.s/.ssrrrrrrss./..s.ssss.s../...ssssss..."],
+ [1998,"Half-Life","A physicist, a crowbar and a very bad day at work.",".......rrr../......rr.rr./......r...r./......rr..../.......rr.../......rr..../.....rr...../....rr....../...rr......./..rr......../.rrr......../.r.r........"],
+ [1998,"Zelda: Ocarina of Time","A sword, a horse and some time travel.","..........ww/.........wis/........wis./.......wis../......wis.../.....wis..../.y..wis...../.yywis....../..yys......./..byyy....../.bb..yy...../bb.........."],
+ [1998,"Banjo-Kazooie","A bear, a bird and a lot of jigsaw pieces.",".....yy...../....yyyy..../....yyyy..../yyyyyyyyyyy./ywyyyyyyyyy./ywyyyyyyyyoo/yyyyyyyyyooo/yyyyyyyyyyo./yyyyyyyyyyo./yyyy..yyyyo./yyyo..oyyyo./oooo..ooooo."],
+ [1998,"Fallout 2","Bigger wasteland, stranger people.","...s.ss.s.../..ssssssss../.sssyyyysss./sssyyyyyysss/.syyddddyys./ssyyddddyyss/ssyyddddyyss/.syyddddyys./sssyyyyyysss/.sssyyyysss./..ssssssss../...s.ss.s..."],
+ [1999,"Half-Life: Opposing Force","The same bad day, from the other side.","............/............/.gg......gg./gggggggggggg/gggggggggggg/ggddggggddgg/gdwgdggdwgdg/gdggdggdggdg/ggddGGGGddgg/.gggG..Gggg./............/............"],
+ [2000,"Zelda: Majora’s Mask","Three days until the moon lands on you.","...ssssss.../..ssssssss../.sssssssdss./sddsssssddss/ssddssssdsss/ssrrdssrrsss/ssrrsssrrssd/sssssddssssd/ssdsssssssdd/.sddddddddd./..swswswsd../...sssddd..."],
+ [2000,"Perfect Dark","Secret agent, sci-fi gadgets, excellent bots.","............/............/....pppp..../..ppwwwwpp../.pwwbbbbwwp./pwwbbddbbwwp/pwwbbdwbbwwp/.pwwbbbbwwp./..ppwwwwpp../....pppp..../............/............"],
+ [2001,"Paper Mario","A whole adventure, folded out of paper.","...........w/.........www/.......wwwi./.....wwwwis./...wwwwwis../.wwwwwwiww../wwwwwwiwww../..wwwiwww.../....iswww.../....s.ww..../....s..w..../............"],
+ [2001,"Half-Life: Blue Shift","The security guard’s version of events.",".b...bb...b./bbbbbbbbbbbb/biiiiiiiiiib/bibbbyybbbib/bibbbyybbbib/bibyyyyyybib/bibbyyyybbib/bibbyyyybbib/.bibybbybib./.bbibbbbibb./..bbiiiibb../....bbbb...."],
+ [2001,"Grand Theft Auto III","Borrow a car. Ignore the mission.","....wwww..../....wddw..../..yyyyyyyy../.yiiiyyiiiy./.yiiiyyiiiy./yyyyyyyyyyyy/wyyyyyyyyyyw/yydwdwdwdwyy/yywdwdwdwdyy/yyyyyyyyyyyy/.ddd....ddd./.ddd....ddd."],
+ [2002,"GTA: Vice City","The eighties, with better radio.",".gg....gg.../ggggg.gggg../g..ggggg.gg./..ggngggg.g./.gg.nn..gg../.g..nn...g../....nn....../.oooonnoooo./.oooonnoooo./..ooonnooo../pppppnnppppp/.ppppnnpppp."],
+ [2002,"RollerCoaster Tycoon 2","Build a park. Charge for the bathrooms.","............/...rrrrr..../..rwwwwwr.../.rw.....wr../.rw.....wr../.rw.....wr../..rw...wr.../bbb.rwwr..../bybrrrrrrrrr/bbbwwwwwwwww/d.d.s..s..s./....s..s..s."],
+ [2002,"Star Wars: Jedi Outcast","Kyle Katarn finds his lightsaber.","..........ii/.........iwi/........iwi./.......iwi../......iwi.../.....iwi..../....iwi...../...iwi....../..sii......./.sds......../sds........./ds.........."],
+ [2003,"Star Wars: Jedi Academy","Build your own saber. Pick a side.","rr........gg/rwr......gwg/.rwr....gwg./..rwr..gwg../...rwrgwg.../....rwwg..../....gwwr..../...gwgrwr.../..sgg..rrs../.sds....sds./sds......sds/ds........sd"],
+ [2003,"Neverball and Neverputt","Tilt the floor, roll the ball. Then try the golf.","....rrrr..../...rwwrrr.../..rwwrrrrr../..rwrrrrrR../..rrrrrrRR../...rrrrRR.../....RRRR..../........iiii/....iiiibbbb/iiiibbbbssss/bbbbssss..../ssss........"],
+ [2007,"Portal","Two holes and a lot of physics.","..bb....oo../.biib..oyyo./.bddb..oddo./bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/.bddb..oddo./.biib..oyyo./..bb....oo.."],
+ [2015,"Celeste Classic","The tiny original, made for PICO-8.","....g..g..../...gggggg.../..gggGGggg../..rrrrrrrr../.rrwrrrrwrr./.rrrrwrrrrr./.rwrrrrrwrr./..rrrwrrrr../..rrrrrrRR../...rwrrRR.../....rrRR..../.....RR....."],
+ [2016,"Stardew Valley","Quit the office. Inherit a farm.","..g..gg..g../..gg.gg.gg../...gggggg.../....gGGg..../...wwwwww.../..wwwwwwpp../..wwwwwwpp../..wwwwwppp../...wwwppp.../....wppp..../.....pp...../......p....."],
+ [2017,"Sonic Mania","2D Sonic, done right again.","...yyyyyy.../..ywwyyyyo../.ywyyyyyyyo./ywyyo..yyyyo/yyyo....yyyo/yyy......yyo/yyy......yyo/yyyy....yyyo/yyyyy..yyyoo/.yyyyyyyyoo./..yyyyyooo../...oooooo..."],
+ [2018,"Celeste","Climb a mountain. Fall a lot. Keep going.",".....ww...../....wwww..../....wwii..../...wwwiii.../...wwiiib.../..wwiiibbb../..pwiibbbb../.ppppibbbbb./.pppppbbbbb./ppppppbbbbbb/ppppppbbbbbb/pppppbbbbbbb"],
+ [2020,"F-Zero Pocket","Fan-made F-Zero in Game Boy Color style.","............/............/.....iii..../....iwwii.../..bbiiiibbb./bbbbbbbbbbbb/bwwwbbbbbyyb/.bbbbbbbbbbb/..ssssssss../.o..o..o..../o..o..o...../............"],
+ [2022,"Apotris","The falling-block game to lose an evening to.","....pppp..../....pppp..../.....pp...../.....pp...../............/............/bbbb....oooo/bbbb....oooo/bb.rrrrgg.oo/bb.rrrrgg.oo/yyyyrrgggggg/yyyyrrgggggg"]
+];
+const cart='............/.ssssssssss./.ssssssssss./.spppppppps./.spwwppppps./.spwppppdps./.sppppppdps./.spppppddps./.spppppppps./.ssssssssss./..s.s.s.ss../............';
+$('list').innerHTML=games.sort((a,b)=>a[0]-b[0]).map(([y,n,t,px=cart])=>`<li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${px.split('/').map((r,j)=>[...r].map((c,i)=>ink[c]?`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ink[c]}"/>`:'').join('')).join('')}</svg><div><div class="year">${y}</div><h3>${n}</h3><p>${t}</p></div></li>`).join('');
 
 // The drawn handheld: A opens, B goes back, the D-pad moves.
 const items=[...document.querySelectorAll('#menu a')];let at=0;
