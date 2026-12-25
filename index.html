@@ -76,11 +76,26 @@ button{appearance:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:m
 .note .sign{font:600 32px/1.1 Fredoka,system-ui,sans-serif;color:var(--violet)}
 
 /* games */
-.games{background:var(--violet);background:#5a33b4}
+.games{background:#2f4aa3}
 .games h2+p{margin-top:16px;color:#ece4ff}
 .games ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:30px 32px}
 .games li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px;align-items:start}
 .games svg{display:block;width:72px;height:72px}
+.series{background:#5a33b4}
+.series svg{display:block;width:72px;height:72px}
+.span{font-size:15px;font-weight:700;color:var(--ice)}
+.mario{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;margin:40px 0 0;padding-bottom:36px;border-bottom:2px solid #7d58d6}
+.mario h3{font-size:32px}
+.mario dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:18px 32px;margin-top:18px}
+.series dt{font-size:17px;color:#fff}
+.series dd{font-size:16px;line-height:1.45;color:#ece4ff}
+.series ul{list-style:none;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));gap:30px 48px}
+.series li{display:grid;grid-template-columns:72px minmax(0,1fr);gap:20px;align-items:start}
+.series li h3{font-size:23px}
+.series li p{font-size:16px;line-height:1.45;margin-top:4px;color:#ece4ff}
+.sub{font-size:26px;margin-top:48px;padding-top:36px;border-top:2px solid #7d58d6}
+#small{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 32px;margin-top:20px}
+.games .also{margin-top:44px;padding-top:24px;border-top:2px solid #5a76d0;max-width:none}
 .year{font-size:20px;line-height:1;font-weight:600;color:var(--ice)}
 .games h3{margin:3px 0 3px;font-size:20px}
 .games li p{font-size:16px;line-height:1.45;color:#ece4ff}
@@ -107,6 +122,7 @@ footer img{width:min(420px,78vw);height:auto}
 footer p{margin:22px auto 0;color:var(--lilac)}
 footer .credit{margin-top:4px;font-size:15px}
 
+@media(max-width:600px){.mario,.series li{grid-template-columns:52px minmax(0,1fr);gap:16px}.series svg{width:52px;height:52px}}
 @media(max-width:860px){
  .hero .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
  .hero p{margin-inline:auto}
@@ -145,7 +161,8 @@ footer .credit{margin-top:4px;font-size:15px}
           <div class="boot" id="boot"><img src="jimmyos.webp" width="1400" height="406" alt="JimmyOS, in icy purple letters with a Santa hat"><span>Press A</span></div>
           <ul class="menu" id="menu" hidden>
             <li><a href="#note">A note from Geo</a></li>
-            <li><a href="#games">Games</a></li>
+            <li><a href="#series">The big series</a></li>
+            <li><a href="#games">One of a kind</a></li>
             <li><a href="#start">How it works</a></li>
           </ul>
         </div></div>
@@ -170,17 +187,31 @@ footer .credit{margin-top:4px;font-size:15px}
   <p class="sign" style="margin-top:.2em">Geo</p>
 </div></section>
 
+<section class="band series" id="series"><div class="in">
+  <h2>The big series</h2>
+  <div class="mario" id="mario"><div>
+    <h3>Mario</h3>
+    <div class="span">1985 to 2007</div>
+    <dl><div><dt>Platformers</dt><dd>Super Mario All-Stars + World, Super Mario Land 1 and 2, Super Mario 64, Super Mario Sunshine, Super Mario Galaxy</dd></div><div><dt>Role-playing</dt><dd>Super Mario RPG, Paper Mario, Superstar Saga</dd></div><div><dt>Mario Kart</dt><dd>Super Mario Kart, Mario Kart 64, Super Circuit</dd></div><div><dt>Sports and parties</dt><dd>Mario Golf and Mario Tennis on N64, Game Boy Color and GBA, Mario Party 1 to 3, Mario Party Advance</dd></div><div><dt>Yoshi and Luigi</dt><dd>Yoshi, Yoshi’s Cookie, Yoshi’s Island, Yoshi’s Story, Luigi’s Mansion</dd></div><div><dt>Puzzles and pinball</dt><dd>Mario’s Picross, Mario vs. Donkey Kong, Mario Pinball Land</dd></div></dl>
+  </div></div>
+  <ul id="series-list"></ul>
+  <h3 class="sub">Shorter series</h3>
+  <dl id="small"></dl>
+</div></section>
+
 <section class="band games" id="games"><div class="in">
-  <h2>What’s on it</h2>
-  <p>Oldest first, starting in 1991.</p>
+  <h2>One of a kind</h2>
+  <p>Games that stand on their own, oldest first.</p>
   <ol id="list"></ol>
+  <p class="also"><b>Also on the card:</b> Diddy Kong Racing, Ecco the Dolphin, Fantastic Dizzy, Gunstar Heroes, The Lion King, The Lost Vikings, Micro Machines, Phantasy Star IV, Rock N’ Roll Racing, Shinobi III, SimCity, Super Monkey Ball Jr., Top Gear, Toy Story and Zombies Ate My Neighbors.</p>
 </div></section>
 
 <section class="band start" id="start"><div class="in two">
   <div>
     <h2>Where everything is</h2>
     <dl class="list">
-      <div><dt>Ports</dt><dd>First on the main menu. Every game above is in here.</dd></div>
+      <div><dt>Ports</dt><dd>First on the main menu. These games run directly on the Flip, like Portal, Stardew Valley and Super Mario Galaxy.</dd></div>
+      <div><dt>The console lists</dt><dd>Older games are sorted by the console they came from, such as NES or Game Boy Advance.</dd></div>
       <div><dt>Recently Played</dt><dd>Jump back into whatever you had going.</dd></div>
       <div><dt>Tools</dt><dd>Everything that isn’t a game. The rest of this list is in here.</dd></div>
       <div><dt>Settings</dt><dd>Wi-Fi, Bluetooth, brightness, screen timeout, stick calibration and system updates.</dd></div>
@@ -195,12 +226,12 @@ footer .credit{margin-top:4px;font-size:15px}
     <dl class="keys">
       <div><dt><span class="key red">A</span><span class="key round">B</span></dt><dd>Open and back. Same places as on your Switch.</dd></div>
       <div><dt><span class="key">Select</span>+<span class="key">Start</span></dt><dd>Quit a game in Ports. Save in the game first.</dd></div>
-      <div><dt><span class="key">Menu</span>+<span class="key">Start</span></dt><dd>Close anything else that’s running</dd></div>
-      <div><dt><span class="key">Menu</span></dt><dd>Quick settings, from the main menu</dd></div>
+      <div><dt><span class="key">Menu</span>+<span class="key">Start</span></dt><dd>Quit a console game, or anything else that’s running</dd></div>
+      <div><dt><span class="key">Menu</span></dt><dd>Quick settings on the main menu. In most console games, it opens save states and options.</dd></div>
       <div><dt><span class="key">Menu</span>+<span class="key">Vol</span></dt><dd>Screen brightness</dd></div>
       <div><dt><span class="key">Menu</span>+<span class="key">Y</span></dt><dd>Performance options for the highlighted game</dd></div>
       <div><dt><span class="key">Power</span></dt><dd>A short press puts it to sleep</dd></div>
-      <div><dt>Nintendo 64 games</dt><dd>Z is <span class="key">L2</span>, R is <span class="key">R2</span>, and the C buttons are the right stick</dd></div>
+      <div><dt>N64 games in Ports</dt><dd>Z is <span class="key">L2</span>, R is <span class="key">R2</span>, and the C buttons are the right stick</dd></div>
       <div><dt>Fallout 1 and 2</dt><dd>Left stick moves the cursor, <span class="key">R1</span> clicks</dd></div>
       <div><dt>GTA III</dt><dd>The bottom button confirms, like on your PS5</dd></div>
     </dl>
@@ -233,46 +264,83 @@ const $=i=>document.getElementById(i);
 // The picture is 12 rows of 12 characters, one per pixel, using the colours below. Leave it out to get a cartridge.
 const ink={w:'#ffffff',i:'#a9dcff',p:'#cdb8ff',d:'#1b1446',r:'#f04a57',R:'#a81f3a',g:'#4fc48a',G:'#2a8a63',y:'#ffd35c',o:'#ff9a3d',b:'#3f8cff',n:'#9a6a45',s:'#b9bfd8'};
 const games=[
+ [1985,"Excitebike","Build your own track, then fall off it.","............/.....www..../.....wwd..../....rrr...../...rrriii.../...rrsss..../..yyyyyyyy../.dd.yyyy.dd./d..d.yy.d..d/d..d....d..d/.dd......dd./nnnnnnnnnnnn"],
  [1991,"SkiFree","Ski downhill. Watch out for the yeti.",".....ww...../....wggw..../....gggg..../...wwgggw.../...gggggG.../..wwwggggw../..ggggggGG../.wwwgggggww./.gggggggGGG./.....nn...../.....nn...../wwwwwwwwwwww"],
  [1992,"Wolfenstein 3D","Castle, guards, secret walls.","............/yy.yyyyyy.yy/y..yyyyyy..y/y..ywyyyo..y/yy.ywyyyo.yy/.yyywyyyoyy./...yyyyyo.../....yyyo..../.....yo...../.....yo...../...yyyyoo.../...yyyyoo..."],
  [1993,"Doom","Demons, shotguns and a lot of doors.","r..........r/rr........rr/.rrrrrrrrrr./.rrrrrrrrrr./.ryyrrrryyr./.rryyrryyrr./.rrrrrrrrrr./.rrrrddrrrr./..rwdwwdwr../..rddddddr../...rwrrwr.../....rrrr...."],
+ [1993,"Secret of Mana","A sword in a river and a very big tree.","...gggggg.../..gggGgggg../.ggGggggGgg./.ggggGggggg./..gggggGgg../...ggnngg.../.....nn...../.....nn...../....nnnn..../..iinnnnii../.iiiiiiiiii./..bbbbbbbb.."],
+ [1993,"Aladdin","The cartoon you could steer.",".........w../........w.w./.....yy..w../.....yy...../....yyyy..../yy.yyyyyy.yy/.yyyyyyyyy.y/..ywyyyyyy.y/...yyyyyyyy./....yyyy..../.....oo...../...oooooo..."],
+ [1994,"Super Street Fighter II","Down, down-forward, punch.","............/...www.www../..wwwwwwwww./..wwwdwwdww./.wwwwdwwdww./.wwwwwwwwww./.wwwwwwwwww./..wwwwwwww../...rrrrrr.../...rrrrrr.../...rRRRRr.../...rrrrrr..."],
  [1995,"Space Cadet Pinball","The one that came with Windows.","....ssss..../..sswwwsss../..swwwsssss./.sswwssssss./.ssssssssss./.sssssssssd./..ssssssdd../...sssddd.../............/rrrr....rrrr/..rrrr.rrr../....rr.rr..."],
  [1995,"Lode Runner Online","Grab the gold, dig holes, outrun the monks.","n..n......../nnnn......../n..n......../nnnn...yyy../n..n..ywyyo./nnnn..yyyyo./n..n...ooo../nnnn......../ssss.sss.sss/dssd.ssd.dss/ssss.sss.sss/dsds.dss.ssd"],
+ [1995,"EarthBound","Save the world with a baseball bat.","..........nn/.........nnn/........nnn./.......nnn../......nnn.../.....nnn..../....nnn...../...nnn..www./..rrr..wwrww/..rr...wrwww/.rr....wwwww/rr......www."],
+ [1995,"NBA Jam Tournament Edition","He’s on fire.",".....r....../..r..rr..r../..rr.ror.rr./.rroorooorr./.roooddooor./rooodooodoor/roddddddddor/rooodooodoor/.oooodddooo./.ooooddoooo./..oooddooo../....oooo...."],
  [1996,"Duke Nukem 3D","Aliens, one-liners and a jetpack.","...yyyyyy.../..yyyyyyyy../.yddyyyyddy./yddddyyddddy/ydddyyyydddy/yyyyyddyyyyy/yyyyyddyyyyy/yyyyyyyyyyyy/yyyyddddyyyy/.yyddddddyy./..yyddddyy../...yyyyyy..."],
- [1996,"Quake","Dark castles, nailguns, no mercy.",".....o....../....oo....../....oyo...../...oyyo...../...oywyo..../...oywyo..../....oyo...../...nnnnn..../....nsn...../....nnn...../.....n....../.....n......"],
- [1996,"Super Mario 64","Jump into the paintings, collect the stars.",".....yy...../.....yy...../....yyyy..../....yyyy..../yyyyyyyyyyyy/.yyydyydyyy./..yydyydyy../...yyyyyy.../..yyyyyyyy../..yyyooyyy../.yyoo..ooyy./.oo......oo."],
+ [1996,"Wave Race 64","Jet skis, waves and an announcer who believes in you.","............/......rr..../.....rrr..../.....yy...../....yyy.dd../..rrrrrrdd../.wwrrrrrrrw./wwwwwwwwwwww/.iiwwiiiwwi./iiiiiiiiiiii/bbiiibbbiiib/bbbbbbbbbbbb"],
  [1997,"Diablo","One town, one dungeon, all the way down.",".....rr...../....rrrr..../...rwrrrr.../...wrrrrr.../..rwrrrrRR../..rrrrrrRR../..rrrrrrRR../..rrrrrRRR../...rrrrRR.../...rrrRRR.../....rRRR..../.....RR....."],
- [1997,"Mario Kart 64","Banana peels, shells and grudges.","........nn../........ny../........yy../.......yyy../.......yyo../......yyyo../.....yyyyo../....yyyyo.../..yyyyyoo.../.yyyyyoo..../nyyyooo...../.nooo......."],
- [1997,"Star Fox 64","Do a barrel roll.",".....ww...../.....ww...../....wwww..../....wbbw..../....wbbw..../...wwbbww.../b..wwwwww..b/b.swwwwwws.b/bsswwsswwssb/bss.wssw.ssb/b....oo....b/.....yy....."],
- [1997,"Fallout","Leave the vault. Try to survive.","...ssssss.../..s.ssss.s../.ssrrrrrrss./s.rrwwwwrr.s/ssrwwrrwwrss/ssrwrrrrrrss/ssrwrrrrrrss/ssrwwrrwwrss/s.rrwwwwrr.s/.ssrrrrrrss./..s.ssss.s../...ssssss..."],
- [1998,"Half-Life","A physicist, a crowbar and a very bad day at work.",".......rrr../......rr.rr./......r...r./......rr..../.......rr.../......rr..../.....rr...../....rr....../...rr......./..rr......../.rrr......../.r.r........"],
- [1998,"Zelda: Ocarina of Time","A sword, a horse and some time travel.","..........ww/.........wis/........wis./.......wis../......wis.../.....wis..../.y..wis...../.yywis....../..yys......./..byyy....../.bb..yy...../bb.........."],
- [1998,"Banjo-Kazooie","A bear, a bird and a lot of jigsaw pieces.",".....yy...../....yyyy..../....yyyy..../yyyyyyyyyyy./ywyyyyyyyyy./ywyyyyyyyyoo/yyyyyyyyyooo/yyyyyyyyyyo./yyyyyyyyyyo./yyyy..yyyyo./yyyo..oyyyo./oooo..ooooo."],
- [1998,"Fallout 2","Bigger wasteland, stranger people.","...s.ss.s.../..ssssssss../.sssyyyysss./sssyyyyyysss/.syyddddyys./ssyyddddyyss/ssyyddddyyss/.syyddddyys./sssyyyyyysss/.sssyyyysss./..ssssssss../...s.ss.s..."],
- [1999,"Half-Life: Opposing Force","The same bad day, from the other side.","............/............/.gg......gg./gggggggggggg/gggggggggggg/ggddggggddgg/gdwgdggdwgdg/gdggdggdggdg/ggddGGGGddgg/.gggG..Gggg./............/............"],
- [2000,"Zelda: Majora’s Mask","Three days until the moon lands on you.","...ssssss.../..ssssssss../.sssssssdss./sddsssssddss/ssddssssdsss/ssrrdssrrsss/ssrrsssrrssd/sssssddssssd/ssdsssssssdd/.sddddddddd./..swswswsd../...sssddd..."],
+ [1997,"GoldenEye 007","No screen-peeking.","............/............/....yyyy..../..yywwwwyy../.ywwwyywwwy./ywwwyddywwwy/ywwwyddywwwy/.ywwwyywwwy./..yywwwwyy../....yyyy..../............/............"],
+ [1999,"Super Smash Bros.","Settle who the best Nintendo character is.","....rrrr..../..rrrwwrrr../.rrrrwwrrrr./.rrrrwwrrrr./rrrrrwwrrrrr/wwwwwwwwwwww/wwwwwwwwwwww/rrrrrwwrrrrr/.rrrrwwrrrr./.rrrrwwrrrr./..rrrwwrrr../....rrrr...."],
  [2000,"Perfect Dark","Secret agent, sci-fi gadgets, excellent bots.","............/............/....pppp..../..ppwwwwpp../.pwwbbbbwwp./pwwbbddbbwwp/pwwbbdwbbwwp/.pwwbbbbwwp./..ppwwwwpp../....pppp..../............/............"],
- [2001,"Paper Mario","A whole adventure, folded out of paper.","...........w/.........www/.......wwwi./.....wwwwis./...wwwwwis../.wwwwwwiww../wwwwwwiwww../..wwwiwww.../....iswww.../....s.ww..../....s..w..../............"],
- [2001,"Half-Life: Blue Shift","The security guard’s version of events.",".b...bb...b./bbbbbbbbbbbb/biiiiiiiiiib/bibbbyybbbib/bibbbyybbbib/bibyyyyyybib/bibbyyyybbib/bibbyyyybbib/.bibybbybib./.bbibbbbibb./..bbiiiibb../....bbbb...."],
- [2001,"Grand Theft Auto III","Borrow a car. Ignore the mission.","....wwww..../....wddw..../..yyyyyyyy../.yiiiyyiiiy./.yiiiyyiiiy./yyyyyyyyyyyy/wyyyyyyyyyyw/yydwdwdwdwyy/yywdwdwdwdyy/yyyyyyyyyyyy/.ddd....ddd./.ddd....ddd."],
- [2001,"Luigi’s Mansion","A haunted house and a very brave vacuum.","............/....wwww..../..wwwwwwww../..wwwwwwww../.wwddwwddww./.wwddwwddww./.wwwwwwwwww./.wwwpddpwww./iwwwwwwwwwwi/iwwwwwwwwwwi/.wwwwwwwwii./.wi.wwi.wi.."],
- [2002,"GTA: Vice City","The eighties, with better radio.",".gg....gg.../ggggg.gggg../g..ggggg.gg./..ggngggg.g./.gg.nn..gg../.g..nn...g../....nn....../.oooonnoooo./.oooonnoooo./..ooonnooo../pppppnnppppp/.ppppnnpppp."],
+ [2001,"Conker’s Bad Fur Day","Looks like it’s for kids. It is not.",".....nn...../.....n....../...nnnnnn.../..nnnnnnnn../.nnnnnnnnnn./.nnnnnnnnnn./..oooooooo../..owoooooo../..owoooooo../...oooooo.../....oooo..../.....oo....."],
  [2002,"RollerCoaster Tycoon 2","Build a park. Charge for the bathrooms.","............/...rrrrr..../..rwwwwwr.../.rw.....wr../.rw.....wr../.rw.....wr../..rw...wr.../bbb.rwwr..../bybrrrrrrrrr/bbbwwwwwwwww/d.d.s..s..s./....s..s..s."],
- [2002,"Star Wars: Jedi Outcast","Kyle Katarn finds his lightsaber.","..........ii/.........iwi/........iwi./.......iwi../......iwi.../.....iwi..../....iwi...../...iwi....../..sii......./.sds......../sds........./ds.........."],
- [2002,"Super Mario Sunshine","A tropical holiday with a lot of mopping.",".....yy...../.y...yy...y./..y......y../....yyyy..../...yywwyy.../yy.ywyyyo.yy/yy.yyyyyo.yy/...yyyyoo.../....yooo..../..y......y../.y...yy...y./.....yy....."],
- [2003,"Star Wars: Jedi Academy","Build your own saber. Pick a side.","rr........gg/rwr......gwg/.rwr....gwg./..rwr..gwg../...rwrgwg.../....rwwg..../....gwwr..../...gwgrwr.../..sgg..rrs../.sds....sds./sds......sds/ds........sd"],
  [2003,"Neverball and Neverputt","Tilt the floor, roll the ball. Then try the golf.","....rrrr..../...rwwrrr.../..rwwrrrrr../..rwrrrrrR../..rrrrrrRR../...rrrrRR.../....RRRR..../........iiii/....iiiibbbb/iiiibbbbssss/bbbbssss..../ssss........"],
- [2007,"Portal","Two holes and a lot of physics.","..bb....oo../.biib..oyyo./.bddb..oddo./bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/.bddb..oddo./.biib..oyyo./..bb....oo.."],
- [2007,"Super Mario Galaxy","Tiny planets, upside-down gravity.","............/.........yyy/...bbbb...yy/..bwwbbb.yy./.bwwbbbbyy../.bbbbbbyyb../.bbbbyybbp../.bbyybbbpp../.yybbbbpp.../yy.bbppp..../yyy........./............"],
- [2015,"Celeste Classic","The tiny original, made for PICO-8.","....g..g..../...gggggg.../..gggGGggg../..rrrrrrrr../.rrwrrrrwrr./.rrrrwrrrrr./.rwrrrrrwrr./..rrrwrrrr../..rrrrrrRR../...rwrrRR.../....rrRR..../.....RR....."],
+ [2008,"Spelunky","You will blame the arrow trap.","...nnnnnn.../..nnnnnnnn../..nddddddn../nnnnnnnnnnnn/...ssssss.../...sdssds.../...srrrrs.../....ssss..../..nnnnnnnn../.nnnooonnnn./.ss.nnnn.ss./...nn..nn..."],
+ [2014,"Shovel Knight","The shovel is the sword.",".........ii./........iiii/........iiii/........iiii/.......yyii./......yy..../.....yy...../....yy....../.y.yy......./..yy......../.yyyy......./..y........."],
+ [2015,"Undertale","Nobody has to get hurt.","............/............/..rrr..rrr../.rrrrrrrrrr./.rrrrrrrrrr./.rrrrrrrrrr./.rrrrrrrrrr./..rrrrrrrr../...rrrrrr.../....rrrr..../.....rr...../............"],
  [2016,"Stardew Valley","Quit the office. Inherit a farm.","..g..gg..g../..gg.gg.gg../...gggggg.../....gGGg..../...wwwwww.../..wwwwwwpp../..wwwwwwpp../..wwwwwppp../...wwwppp.../....wppp..../.....pp...../......p....."],
- [2017,"Sonic Mania","2D Sonic, done right again.","...yyyyyy.../..ywwyyyyo../.ywyyyyyyyo./ywyyo..yyyyo/yyyo....yyyo/yyy......yyo/yyy......yyo/yyyy....yyyo/yyyyy..yyyoo/.yyyyyyyyoo./..yyyyyooo../...oooooo..."],
- [2018,"Celeste","Climb a mountain. Fall a lot. Keep going.",".....ww...../....wwww..../....wwii..../...wwwiii.../...wwiiib.../..wwiiibbb../..pwiibbbb../.ppppibbbbb./.pppppbbbbb./ppppppbbbbbb/ppppppbbbbbb/pppppbbbbbbb"],
- [2020,"F-Zero Pocket","Fan-made F-Zero in Game Boy Color style.","............/............/.....iii..../....iwwii.../..bbiiiibbb./bbbbbbbbbbbb/bwwwbbbbbyyb/.bbbbbbbbbbb/..ssssssss../.o..o..o..../o..o..o...../............"],
- [2022,"Apotris","The falling-block game to lose an evening to.","....pppp..../....pppp..../.....pp...../.....pp...../............/............/bbbb....oooo/bbbb....oooo/bb.rrrrgg.oo/bb.rrrrgg.oo/yyyyrrgggggg/yyyyrrgggggg"]
+ [2017,"Hollow Knight","Where Silksong’s story starts.","..w......w../.ww......ww./.ww......ww./.www....www./..wwwwwwww../..wwwwwwww../..wddwwddw../..wddwwddw../..wwwwwwww../...wwwwww.../...bbbbbb.../..bbbbbbbb.."],
+ [2019,"Slay the Spire","One more climb, one more deck.",".rrrrrrrrrr./.ryyyyyyyyr./.ryiiiiiwyr./.ryiiiiwiyr./.ryiiiwiiyr./.ryiwwiiiyr./.ryinwiiiyr./.ryyyyyyyyr./.rwwwwwwwwr./.rwddddddwr./.rwwwwwwwwr./.rrrrrrrrrr."]
+];
+
+// Series: [name, years, picture, [games]].
+const series=[
+ ["Zelda","1986 to 2004","..........ww/.........wis/........wis./.......wis../......wis.../.....wis..../.y..wis...../.yywis....../..yys......./..byyy....../.bb..yy...../bb..........",["The Legend of Zelda","Zelda II","A Link to the Past","Link’s Awakening DX","Ocarina of Time","Majora’s Mask","Oracle of Ages","Oracle of Seasons","The Minish Cap"]],
+ ["Metroid","1991 to 2016","....oooo..../..oooooooo../.oooooooooo./.ooooooooo../oogggggggoo./oggwgggggGoo/ooggggggGGoo/ooogggGGGooo/.oooogGoooo./.rrooooooRR./..rrrooRRR../....rrRR....",["Metroid II","Super Metroid","Metroid Fusion","Zero Mission","AM2R (a fan remake of Metroid II)"]],
+ ["Castlevania","1986 to 2003","............/.........yy./.........yy./s.s........./sss..s.s..../sss..sss.s.s/sss.ssss.sss/ssssssssssss/syssssysssys/syssddsssssy/ssssddssssss/ssssddssssss",["Castlevania","Simon’s Quest","Dracula’s Curse","Super Castlevania IV","Bloodlines","Circle of the Moon","Harmony of Dissonance","Aria of Sorrow"]],
+ ["Donkey Kong","1981 to 1999","...nnnnnn.../..nnnnnnnn../.ssssssssss./.nnonnnnonn./nnnonnnnonnn/nnyyynyynnnn/nnynnyynnnnn/nnyyyynyynnn/nnnonnnnonnn/.ssssssssss./..nnnnnnnn../...nnnnnn...",["Donkey Kong Classics","Donkey Kong 3","Donkey Kong (Game Boy)","Country 1 to 3","Land 1 to 3","Donkey Kong 64"]],
+ ["Mega Man","1987 to 2005","....bbbb..../...bbiibb.../..bbbiibbb../..bbbbbbbb../.ibbbbbbbbi./.ibwwwwwwbi./.ibwdwwdwbi./.bbwdwwdwbb./..bwwwwwwb../..bbwddwbb../...bbbbbb.../............",["Mega Man 1 to 7","Mega Man X to X3","Battle Network 1 to 3","Mega Man Zero 1 to 4"]],
+ ["Sonic","1991 to 2017","...yyyyyy.../..ywwyyyyo../.ywyyyyyyyo./ywyyo..yyyyo/yyyo....yyyo/yyy......yyo/yyy......yyo/yyyy....yyyo/yyyyy..yyyoo/.yyyyyyyyoo./..yyyyyooo../...oooooo...",["Sonic 1 and 2","Sonic 3 & Knuckles","Spinball","Dr. Robotnik’s Mean Bean Machine","Sonic Advance 1 to 3","Sonic Pinball Party","Sonic Mania"]],
+ ["Kirby","1992 to 2004","............/....pppp..../..pppppppp../.pppppppppp./.pppdppdppp./pppwdppdwppp/ppppdppdpppp/prrppppppprr/.ppppddpppp./..pppppppp../.rrrr..rrrr./.rrrr..rrrr.",["Dream Land 1 to 3","Pinball Land","Kirby 64","Nightmare in Dream Land","The Amazing Mirror"]],
+ ["Pokémon","1998 to 2005","....rrrr..../..rrrrrrrr../.rrwrrrrrrr./.rwrrrrrrrr./rrrrrddrrrrr/ddddwwwwdddd/ddddwwwwdddd/wwwwwddwwwww/.wwwwwwwwww./.wwwwwwwwws./..wwwwwwss../....wwss....",["Yellow","Crystal","Pinball","Pinball: Ruby & Sapphire","Trading Card Game","Snap","Stadium 1 and 2","Puzzle Challenge","Mystery Dungeon: Red Rescue Team"]],
+ ["Final Fantasy","1987 to 2003",".....ww...../....wiib..../...wiiibb.../...wiiibb.../..wiiiibbb../..wiiiibbb../..iiiiibbb../..iiiiibbb../...iiiibb.../...iiiibb.../....iiib..../.....ib.....",["I & II: Dawn of Souls","IV Advance","V Advance","III on SNES (really VI)","Tactics Advance"]],
+ ["Star Wars","1992 to 2003","rr........gg/rwr......gwg/.rwr....gwg./..rwr..gwg../...rwrgwg.../....rwwg..../....gwwr..../...gwgrwr.../..sgg..rrs../.sds....sds./sds......sds/ds........sd",["Super Star Wars trilogy","Rogue Squadron","Episode I Racer","Jedi Outcast","Jedi Academy"]],
+ ["Half-Life and Portal","1998 to 2007",".......rrr../......rr.rr./......r...r./......rr..../.......rr.../......rr..../.....rr...../....rr....../...rr......./..rr......../.rrr......../.r.r........",["Half-Life","Opposing Force","Blue Shift","Portal"]],
+ ["Ninja Turtles","1989 to 2022","............/............/oooooooooooo/ooyyyyyyyyoo/.yyrryyyyyy./.yyrryyrryy./..yyyyyrry../..yygyyyyy../...yyyyyy.../...yrryyy.../....rryy..../.....yy.....",["The three NES games","Fall of the Foot Clan","Back from the Sewers","Radical Rescue","Turtles in Time","Tournament Fighters","Shredder’s Revenge"]],
+ ["F-Zero","1990 to 2020","............/............/.....iii..../....iwwii.../..bbiiiibbb./bbbbbbbbbbbb/bwwwbbbbbyyb/.bbbbbbbbbbb/..ssssssss../.o..o..o..../o..o..o...../............",["F-Zero","F-Zero X","Maximum Velocity","GP Legend","F-Zero Pocket (made by a fan)"]],
+ ["Bomberman","1993 to 2001","........oy../.......o..r./......s...../....dddd..../..dddddddd../..dwwddddd../.ddwdddddddd/.dddddddddd./.dddddddddd./..dddddddd../..dddddddd../....dddd....",["Super Bomberman 1 and 2","Mega Bomberman","Bomberman 64","Bomberman Tournament"]],
+ ["Contra","1987 to 1994","............/............/...ssssss.../.ssrrrrrrss./ssrrwwwwrrss/ssrrwrrrrrss/ssrrwwwwrrss/ssrrrrrwrrss/ssrrwwwwrrss/.ssrrrrrrss./...ssssss.../............",["Contra","Super C","Contra III","Hard Corps"]],
+ ["Wario","1994 to 2003","....yyyy..../..yyyyyyyy../..yyooooyy../.yyodyydoyy./.yodyyyydoy./.yodyddydoy./.yodyddydoy./.yoddyyddoy./.yyodyydoyy./..yyooooyy../..yyyyyyyy../....yyyy....",["Wario Land 1 to 4","WarioWare, Inc."]]
+];
+// Series with two or three games: [name, games].
+const small=[
+ ["Advance Wars","1 and 2"],
+ ["Banjo","Kazooie and Tooie"],
+ ["Battletoads","Battletoads, Battlemaniacs, and the Double Dragon crossover"],
+ ["Celeste","Classic and the full game"],
+ ["Dragon Warrior","I, II and III"],
+ ["DuckTales","1 and 2"],
+ ["Earthworm Jim","1 and 2"],
+ ["Fallout","1 and 2"],
+ ["Fire Emblem","Fire Emblem and The Sacred Stones"],
+ ["Golden Sun","Golden Sun and The Lost Age"],
+ ["Grand Theft Auto","III and Vice City"],
+ ["Metal Gear","Metal Gear, Snake’s Revenge, and Solid on Game Boy Color"],
+ ["Mortal Kombat","1 and 2"],
+ ["Ninja Gaiden","I, II and III"],
+ ["Punch-Out!!","Mike Tyson’s and Super"],
+ ["Quake","Quake, Quake II, The Reckoning and Ground Zero"],
+ ["Road Rash","1, 2 and 3"],
+ ["Star Fox","Star Fox, 64, and the lost Star Fox 2"],
+ ["Streets of Rage","1, 2 and 3"],
+ ["Tecmo Bowl","Tecmo Bowl and Super Bowl"],
+ ["Tetris","Tetris, Tetris 2 and Apotris"]
 ];
 const cart='............/.ssssssssss./.ssssssssss./.spppppppps./.spwwppppps./.spwppppdps./.sppppppdps./.spppppddps./.spppppppps./.ssssssssss./..s.s.s.ss../............';
-$('list').innerHTML=games.sort((a,b)=>a[0]-b[0]).map(([y,n,t,px=cart])=>`<li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${px.split('/').map((r,j)=>[...r].map((c,i)=>ink[c]?`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ink[c]}"/>`:'').join('')).join('')}</svg><div><div class="year">${y}</div><h3>${n}</h3><p>${t}</p></div></li>`).join('');
+const pic=px=>`<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${px.split('/').map((r,j)=>[...r].map((c,i)=>ink[c]?`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ink[c]}"/>`:'').join('')).join('')}</svg>`;
+$('mario').insertAdjacentHTML('afterbegin',pic('.....yy...../.....yy...../....yyyy..../....yyyy..../yyyyyyyyyyyy/.yyydyydyyy./..yydyydyy../...yyyyyy.../..yyyyyyyy../..yyyooyyy../.yyoo..ooyy./.oo......oo.'));
+$('series-list').innerHTML=series.map(([n,y,p,g])=>`<li>${pic(p)}<div><h3>${n}</h3><div class="span">${y}</div><p>${g.join(', ')}</p></div></li>`).join('');
+$('small').innerHTML=small.map(([n,g])=>`<div><dt>${n}</dt><dd>${g}</dd></div>`).join('');
+$('list').innerHTML=games.sort((a,b)=>a[0]-b[0]).map(([y,n,t,px=cart])=>`<li>${pic(px)}<div><div class="year">${y}</div><h3>${n}</h3><p>${t}</p></div></li>`).join('');
 
 // The drawn handheld: A opens, B goes back, the D-pad moves.
 const items=[...document.querySelectorAll('#menu a')];let at=0;
