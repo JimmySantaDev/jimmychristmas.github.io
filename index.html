@@ -96,9 +96,9 @@ button{appearance:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:m
 .series li p{font-size:16px;line-height:1.45;margin-top:4px;color:#ece4ff}
 .sub{font-size:26px;margin-top:48px;padding-top:36px;border-top:2px solid #7d58d6}
 #small{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 32px;margin-top:20px}
-#also{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px 32px}
-.games #also li{grid-template-columns:48px minmax(0,1fr);align-items:center;gap:14px}
-#also b{font:600 17px/1.25 Fredoka,system-ui,sans-serif;color:#fff}
+.names{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px 32px}
+.games .names li{grid-template-columns:48px minmax(0,1fr);align-items:center;gap:14px}
+.names b{font:600 17px/1.25 Fredoka,system-ui,sans-serif;color:#fff}
 .games .sub{border-color:#5a76d0;margin:44px 0 0;font-size:26px}
 .year{font-size:20px;line-height:1;font-weight:600;color:var(--ice)}
 .games h3{margin:3px 0 3px;font-size:20px}
@@ -112,7 +112,7 @@ dl{margin:28px 0 0}
 .care{grid-column:1/-1}
 .care dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 40px}
 dl:not(.keys)>div{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px}
-.band dl svg,.band #also svg{display:block;width:48px;height:48px}
+.band dl svg,.band .names svg{display:block;width:48px;height:48px}
 .band dl svg{grid-row:1/3}
 dt{font:600 21px/1.25 Fredoka,system-ui,sans-serif;color:#4a2799}
 dd{margin:2px 0 0;max-width:46ch}
@@ -212,8 +212,10 @@ footer .credit{margin-top:4px;font-size:15px}
   <h2>One of a kind</h2>
   <p>Games that stand on their own, oldest first.</p>
   <ol id="list"></ol>
+  <h3 class="sub">Atari and the arcade</h3>
+  <ul class="names" id="arcade"></ul>
   <h3 class="sub">Also on the card</h3>
-  <ul id="also"></ul>
+  <ul class="names" id="also"></ul>
 </div></section>
 
 <section class="band start" id="start"><div class="in two">
@@ -345,6 +347,26 @@ const small=[
 ];
 // Pictures for every other list, by the name shown beside them.
 const icons={
+ "Asteroids":"...ssss...../..sssssss.../.ssswwssss../sssswwsssss./sssssssddsss/ssddssssssss/.sddsssssss./.ssssssssss./..sssssss.../....sss..w../........www./.........w..",
+ "Donkey Kong":".........nn./........nnnn/........nnnn/rrrrrrrrrrrr/.i.......i../.i.......i../rrrrrrrrrrrr/..i.....oo../..i....oyyo./..i....oyyo./..i.....oo../rrrrrrrrrrrr",
+ "Frogger":"............/.gg......gg./gwwg....gwwg/gdwggggggwdg/.gggggggggg./g.gyggggyg.g/gggyggggyggg/..ggggggggg./..gggggggg../.ggg....ggg./gg........gg/............",
+ "Mario Bros.":"gggggggggggg/gwggggggggGg/gwggggggggGg/gggggggggggg/..gwggggGg../..gwggggGg../..gwggggGg../..gwggggGg../..gwggggGg../..gwggggGg../nnnnnnnnnnnn/nsnnsnnsnnsn",
+ "Missile Command":"o....r.....r/yo....r...r./oyo....r.r../.o......w.../........w.../.......i..../......i...../.....i....../....ss....../.bb.ssss.bb./bbbbssssbbbb/yyyyyyyyyyyy",
+ "Pac-Man":"...yyyyyy.../..yyyyyyyy../.yyyydyyyy../yyyyydyyy.../yyyyyyyy..../yyyyyyy..w.w/yyyyyyy..w.w/yyyyyyyy..../yyyyyyyyy.../.yyyyyyyyy../..yyyyyyyy../...yyyyyy...",
+ "Pitfall!":"gggggggggggg/.gG.gGg.Gg../..n........./...n...ss.../....n..ss.../.....nwww.../......www.../......nnn.../......n.n.../nnn......nnn/nnnbbbbbbnnn/nnnbbbbbbnnn",
+ "River Raid":"ggbbbbbbbbgg/ggbbbyybbbgg/gbbbbyybbbbg/gbbbbyybbbbg/gbbyyyyyybbg/ggyyyyyyyygg/ggbbbyybbbgg/gbbbbyybbbbg/gbbbyyyybbbg/gbbbbbbbbbbg/ggbbbwwbbbgg/ggbbbwwbbbgg",
+ "Space Invaders":"............/..g......g../...g....g.../..gggggggg../.ggdggggdgg./gggggggggggg/g.gggggggg.g/g.g......g.g/...gg..gg.../............/.....ww...../.....ww.....",
+ "Yars’ Revenge":".ii......ii./iwwi....iwwi/iwwwi..iwwwi/.iwwirriwwi./..iirrrrii../....ryyr..../....rrrr..../..iirrrrii../.iwwirriwwi./iwwi.rr.iwwi/.ii......ii./............",
+ "Centipede":"............/.......d..d./........dd../.......rrrr./ggg.gggrwwrr/gGgggGgrdwdr/ggg.gggrrrrr/g.g.g.g.rrr./............/..rrr......./.rwrrr....../...w........",
+ "Tempest":"bbbbbbbbbbbb/b.b..bb..b.b/bb.b.bb.b.bb/b.b.bbbb.b.b/b..bb..bb..b/bbbb....bbbb/bbbb....bbbb/b..bb..bb..b/b.b.bbbb.b.b/bb.b.bb.b.bb/b.byyyyyyb.b/bbbbbyybbbbb",
+ "Battlezone":".....gg...../.....gg...../gg.gggggg.gg/.....gg...../.....gg...../...g.gg.g.../..gggggggg../.g..gggg..g./gggggggggggg/g.g.g..g.g.g/gggggggggggg/............",
+ "Super Breakout":"rrr.rrr.rrrr/oooo.ooo.ooo/yyy.yyyy.yyy/ggg.....gggg/............/......w...../............/.........w../............/............/...iiiiii.../............",
+ "Defender":"............/.......rr.../s.....sss.../sss..sssss../ssssssssiiss/osssssssssss/.ossssssss../............/............/...n......n./..nnn.nn.nnn/nnnnnnnnnnnn",
+ "Joust":"..rr......../.rsss......y/..sds....yy./..sss..yy.../.bbbbyy...../wbbyybb...../wwyybbnnn.../.wwnnnnnnn.n/...nnnnnnnnn/....nnnnn.../.....o.o..../....oo.oo...",
+ "Robotron: 2084":"...rrrrrr.../...rwrrwr.../...rrrrrr.../.....rr...../.bbbbbbbbbb./.b.bbyybb.b./.b.bbyybb.b./.r.bbbbbb.r./...bb..bb.../...bb..bb.../...rr..rr.../..rrr..rrr..",
+ "Sinistar":".s..ssss..s./.ssssssssss./..ssssssss../.sddssssdds./ssyrdssdryss/sssyyssyysss/.ssssddssss./.sddddddddss/.sdwdwdwdds./..swdwdwds../..sssddsss../....ssss....",
+ "Defender II":"............/....gggg..../..gggggggg../.gyyggggyyg./.ggggggggggg/..g.g..g.g../.g..g..g..g./............/.....rr...../.....ww...../....wbbw..../.....bb.....",
+ "Bubbles":"...iiiiii.../..iiiiiiii../.iiwwiiiiii./iiwwiiiiiiii/iiwiidiidiii/iiiiidiidiii/iiiiiiiiiiii/iiiidiiiidii/.iiiiddddii./..iiiiiiii../...iiiiii.ww/..........ww",
  "And so many more...":"..yyy..yyy../.yy.yyyy.yy./..yyyyyyyy../rrrrryyrrrrr/rrrrryyrrrrr/RRRRRyyRRRRR/.rrrryyrrrr./.rrrryyrrrr./.yyyyyyyyyy./.rrrryyrrrr./.rrrryyrrrr./.RRRRyyRRRR.",
  "Platformers":".yyyyyyyyyy./yoyyyyyyyyoy/yyyyddddyyyy/yyyddyyddyyy/yyyddyyddyyy/yyyyyyyddyyy/yyyyyyddyyyy/yyyyyddyyyyy/yyyyyyyyyyyy/yyyyyddyyyyy/yoyyyyyyyyoy/.oooooooooo.",
  "Sports and parties":"...rr......./...rrrr...../...rrrrrr.../...rrrrrrrr./...rrrrrr.../...rrrr...../...ss......./...ss......./...ss....ww./...ss....ww./gggggggggggg/.GGGGGGGGGG.",
@@ -404,13 +426,15 @@ const icons={
  "Star Fox":".....ww...../.....ww...../....wwww..../....wbbw..../....wbbw..../...wwbbww.../b..wwwwww..b/b.swwwwwws.b/bsswwsswwssb/bss.wssw.ssb/b....oo....b/.....yy.....",
  "Tetris":"....pppp..../....pppp..../.....pp...../.....pp...../............/............/bbbb....oooo/bbbb....oooo/bb.rrrrgg.oo/bb.rrrrgg.oo/yyyyrrgggggg/yyyyrrgggggg"
 };
+const arcade=["Asteroids", "Donkey Kong", "Frogger", "Mario Bros.", "Missile Command", "Pac-Man", "Pitfall!", "River Raid", "Space Invaders", "Yars’ Revenge", "Centipede", "Tempest", "Battlezone", "Super Breakout", "Defender", "Joust", "Robotron: 2084", "Sinistar", "Defender II", "Bubbles"];
 const also=["Diddy Kong Racing", "Ecco the Dolphin", "Fantastic Dizzy", "Gunstar Heroes", "The Lion King", "The Lost Vikings", "Micro Machines", "Phantasy Star IV", "Rock N’ Roll Racing", "Shinobi III", "SimCity", "Super Monkey Ball Jr.", "Top Gear", "Toy Story", "Zombies Ate My Neighbors", "And so many more..."];
 const cart='............/.ssssssssss./.ssssssssss./.spppppppps./.spwwppppps./.spwppppdps./.sppppppdps./.spppppddps./.spppppppps./.ssssssssss./..s.s.s.ss../............';
 const pic=px=>`<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${px.split('/').map((r,j)=>[...r].map((c,i)=>ink[c]?`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ink[c]}"/>`:'').join('')).join('')}</svg>`;
 $('mario').insertAdjacentHTML('afterbegin',pic('.....yy...../.....yy...../....yyyy..../....yyyy..../yyyyyyyyyyyy/.yyydyydyyy./..yydyydyy../...yyyyyy.../..yyyyyyyy../..yyyooyyy../.yyoo..ooyy./.oo......oo.'));
 $('series-list').innerHTML=series.map(([n,y,p,g])=>`<li>${pic(p)}<div><h3>${n}</h3><div class="span">${y}</div><p>${g.join(', ')}</p></div></li>`).join('');
 $('small').innerHTML=small.map(([n,g])=>`<div><dt>${n}</dt><dd>${g}</dd></div>`).join('');
-$('also').innerHTML=also.map(n=>`<li>${pic(icons[n]||cart)}<b>${n}</b></li>`).join('');
+const named=(id,names)=>$(id).innerHTML=names.map(n=>`<li>${pic(icons[n]||cart)}<b>${n}</b></li>`).join('');
+named('arcade',arcade);named('also',also);
 document.querySelectorAll('dl:not(.keys)>div').forEach(e=>e.insertAdjacentHTML('afterbegin',pic(icons[e.querySelector('dt').textContent]||cart)));
 $('list').innerHTML=games.sort((a,b)=>a[0]-b[0]).map(([y,n,t,px=cart])=>`<li>${pic(px)}<div><div class="year">${y}</div><h3>${n}</h3><p>${t}</p></div></li>`).join('');
 
