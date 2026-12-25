@@ -1,8 +1,280 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Merry Christmas, Jimmy</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="A little handheld full of games, from Geo.">
+<meta name="theme-color" content="#120d3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23120d3a'/%3E%3Cpath d='M20 6v13a6 6 0 0 1-12 0' fill='none' stroke='%23a67bf5' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M16 6h8' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;700&display=swap">
+<style>
+:root{color-scheme:dark;--night:#120d3a;--deep:#0a0724;--snow:#f1f5ff;--ink:#1b1446;--ice:#a9dcff;--violet:#6a3fc9;--lilac:#cdb8ff;--red:#d3202f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--night);color:var(--snow);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.year,.screen,.key{font-family:Fredoka,Nunito,system-ui,sans-serif}
+h1,h2{line-height:1.05;margin:0;font-weight:600;text-wrap:balance}
+h1{font-size:clamp(42px,6.4vw,76px)}
+h2{font-size:clamp(32px,4vw,48px)}
+h3{margin:0;font-size:21px;line-height:1.2;font-weight:600}
+p{margin:0;max-width:62ch}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px;border-radius:6px}
+.band{padding:clamp(56px,8vw,104px) max(5vw,18px)}
+.in{max-width:1120px;margin:auto}
+
+/* first screen */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(#0a0724,#1c1558 55%,#4a3aa8);padding:clamp(36px,6vw,72px) max(5vw,18px) clamp(80px,9vw,130px)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,88px);align-items:center}
+.hero p{font-size:clamp(18px,1.8vw,21px);margin-top:20px;max-width:32ch;color:#e3e0ff}
+.hero .hint{font-size:16px;color:var(--lilac)}
+#flakes,.land{position:absolute;left:0;width:100%;z-index:-1}
+#flakes{inset:0;height:100%}
+.land{bottom:-1px;height:clamp(230px,34vw,420px)}
+
+/* the handheld */
+.flip{width:min(350px,84vw);filter:drop-shadow(0 26px 22px #07041d99)}
+.lid,.base{position:relative;background:linear-gradient(160deg,#e9e6fb,#b9b1e2);border-radius:26px 26px 10px 10px;box-shadow:inset 0 2px 0 #fff,inset 0 -6px 0 #978dcb}
+.lid{padding:26px 20px 30px}
+.cap{position:absolute;left:10px;right:10px;top:-13px;width:calc(100% - 20px);height:30px}
+.glass{background:#0b0918;border-radius:14px;padding:10px;box-shadow:0 1px 0 #fff}
+.screen{position:relative;aspect-ratio:4/3;background:#050608;border-radius:4px;overflow:hidden;color:var(--snow)}
+.screen>*{position:absolute;inset:0}
+.boot{display:grid;place-content:center;justify-items:center;gap:16px;padding:0 5%}
+.boot img{width:100%;height:auto;display:block}
+.boot span{font-size:15px;color:var(--ice)}
+.menu{margin:0;padding:12px;list-style:none;display:grid;align-content:center;gap:2px;background:#0c0926}
+.menu a{display:block;padding:7px 16px;border-radius:99px;font-size:18px;font-weight:500;line-height:1.5;text-decoration:none}
+.menu a.on{background:var(--lilac);color:var(--ink)}
+[hidden]{display:none!important}
+.hinge{height:20px;margin:0 26px;background:linear-gradient(#8f85c2,#d5cff2 40%,#8379b6);border-radius:5px;position:relative}
+.hinge:before,.hinge:after{content:"";position:absolute;top:0;bottom:0;width:3px;background:#6f65a3}
+.hinge:before{left:22%}.hinge:after{right:22%}
+.base{border-radius:10px 10px 30px 30px;height:292px}
+.base>*{position:absolute}
+button{appearance:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:manipulation;font:600 17px Fredoka,system-ui,sans-serif}
+.pad{left:22px;top:26px;width:114px;height:114px}
+.pad:before,.pad:after{content:"";position:absolute;background:#2a2350;border-radius:8px;box-shadow:0 3px 0 #120d2e}
+.pad:before{inset:0 37px}.pad:after{inset:37px 0}
+.pad button{position:absolute;z-index:1;left:33px;width:48px;height:50px;background:none;color:#a99fdd;font-size:14px}
+.pad button:last-child{bottom:0}
+.abxy{right:16px;top:20px;width:126px;height:126px}
+.abxy>*{position:absolute;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#2a2350;color:#d9d2ff;box-shadow:0 4px 0 #120d2e;font:600 17px Fredoka,system-ui,sans-serif}
+.abxy button:active{transform:translateY(3px);box-shadow:0 1px 0 #120d2e}
+.abxy .a{right:0;top:41px;background:var(--red);color:#fff;box-shadow:0 4px 0 #7d0d19}
+.abxy .b{left:41px;bottom:0}.abxy .x{left:41px;top:0}.abxy .y{left:0;top:41px}
+.stick{width:62px;height:62px;border-radius:50%;top:164px;background:radial-gradient(circle at 42% 36%,#5a5091,#2a2350 58%,#120d2e 60%,#1d173f)}
+.stick.l{left:74px}.stick.r{right:74px}
+.pill{bottom:24px;width:34px;height:11px;border-radius:9px;background:#2a2350;transform:rotate(-18deg)}
+
+/* the note */
+.note{background:var(--snow);color:var(--ink);padding-top:clamp(28px,4vw,48px)}
+.note .in{max-width:760px}
+.note p{font-size:clamp(20px,2.1vw,25px);line-height:1.5;margin-top:.9em}
+.note .sign{font:600 32px/1.1 Fredoka,system-ui,sans-serif;color:var(--violet)}
+
+/* games */
+.games{background:var(--violet);background:#5a33b4}
+.games h2+p{margin-top:16px;color:#ece4ff}
+.games ol{list-style:none;margin:44px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px 28px}
+.games svg{display:block;width:84px;height:84px;margin-bottom:14px}
+.year{font-size:34px;line-height:1;font-weight:600;color:var(--ice)}
+.games h3{margin:6px 0 4px}
+.games li p{font-size:16px;line-height:1.45;color:#ece4ff}
+
+/* start here */
+.start{background:var(--night)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,96px)}
+dl{margin:28px 0 0}
+dt{font:600 21px/1.25 Fredoka,system-ui,sans-serif;color:var(--ice)}
+dd{margin:2px 0 20px;color:#dcd8fa;max-width:46ch}
+dd:last-child{margin-bottom:0}
+.keys div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:13px 0;border-top:1px solid #3a3179}
+.keys div:last-child{border-bottom:1px solid #3a3179}
+.keys dt{color:var(--snow);display:flex;gap:6px;align-items:center;font-size:16px}
+.keys dd{margin:0}
+.key{background:#e4dfff;color:var(--ink);border-radius:9px;padding:4px 11px;font-size:15px;font-weight:600;box-shadow:0 3px 0 #8f83cf}
+.key.red{background:var(--red);color:#fff;box-shadow:0 3px 0 #7d0d19;border-radius:50%;width:32px;padding:4px 0;text-align:center}
+.key.round{border-radius:50%;width:32px;padding:4px 0;text-align:center}
+
+/* under the hood */
+.hood{background:var(--ice);color:var(--ink)}
+.hood p{margin-top:18px}
+.spec{margin:0}
+.spec div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:16px;padding:12px 0;border-top:2px solid #7fbfe8}
+.spec div:last-child{border-bottom:2px solid #7fbfe8}
+.spec dt{color:var(--ink);font-size:17px}
+.spec dd{margin:0;color:var(--ink)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.links a{background:var(--ink);color:var(--snow);text-decoration:none;font-weight:700;padding:10px 18px;border-radius:99px}
+.links a:hover{background:var(--violet)}
+
+footer{background:var(--deep);text-align:center;padding:56px max(5vw,18px) 64px}
+footer img{width:min(420px,78vw);height:auto}
+footer p{margin:22px auto 0;color:var(--lilac)}
+
+@media(max-width:860px){
+ .hero .in{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}
+ .hero p{margin-inline:auto}
+ .games ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .two{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:400px){.keys div{grid-template-columns:132px minmax(0,1fr)}.games ol{column-gap:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
 <body>
 
-<h1>Hellow World</h1>
+<header class="hero">
+  <canvas id="flakes" aria-hidden="true"></canvas>
+  <svg class="land" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <defs>
+      <g id="pine"><path d="M-5 0h10v-16h-10z" fill="#1a1245"/><path d="M0-128C-10-104-22-92-30-84c8 0 12-2 16-4C-22-68-34-56-44-48c10 1 16-1 22-4C-30-32-42-22-54-14c34 8 74 8 108 0C42-22 30-32 22-52c6 3 12 5 22 4C34-56 22-68 14-88c4 2 8 4 16 4C22-92 10-104 0-128z" fill="#2b2170"/><path d="M0-128C-10-104-22-92-30-84c10-1 18-6 24-14 4 8 12 12 18 10C6-100 2-114 0-128zM-14-88C-22-68-34-56-44-48c14 0 26-8 34-20 5 10 14 14 22 12C2-64-6-78-14-88z" fill="#dfe8ff"/></g>
+    </defs>
+    <path d="M0 230C160 130 300 190 460 150s300-90 470-20 330 20 510 70v220H0z" fill="#6656c4"/>
+    <path d="M0 300c200-90 380-20 560-50s340-60 520 0 260 20 360-10v180H0z" fill="#9a8fe4"/>
+    <use href="#pine" x="80" y="292"/><use href="#pine" transform="translate(176 282) scale(.7)"/>
+    <use href="#pine" transform="translate(620 262) scale(.62)"/><use href="#pine" transform="translate(690 264) scale(.85)"/>
+    <use href="#pine" transform="translate(1290 276) scale(1.1)"/><use href="#pine" transform="translate(1385 262) scale(.75)"/>
+    <path d="M0 340c240-60 420 30 700 10s460-70 740 10v60H0z" fill="#c9cdf8"/>
+    <path d="M0 392c300-50 520 10 760-6s440-40 680 0v34H0z" fill="#f1f5ff"/>
+  </svg>
+  <div class="in">
+    <div>
+      <h1>Merry Christmas, Jimmy</h1>
+      <p>You just unwrapped about 35 years of games, picked for you by Geo.</p>
+      <p class="hint">This one works too. Press the red A.</p>
+    </div>
+    <div class="flip" role="group" aria-label="A drawing of the handheld with working buttons">
+      <div class="lid">
+        <svg class="cap" viewBox="0 0 330 30" preserveAspectRatio="none" aria-hidden="true"><path d="M4 22C2 8 30 10 48 7s40-8 70-4 46 0 74-1 50 0 74 3 58-1 60 14c1 8-14 9-22 6s-18 6-28 2-22-4-32 0-26 2-36-1-24 5-38 2-26-4-38 0-28 0-40-1-22 4-36 0S5 31 4 22z" fill="#fff"/><path d="M14 21c30 6 60-2 92 2s70-3 104 0 70 0 106-3c-4 8-14 6-20 5s-18 6-28 2-22-4-32 0-26 2-36-1-24 5-38 2-26-4-38 0-28 0-40-1-22 4-36 0-28 2-34-6z" fill="#cfe2ff"/></svg>
+        <div class="glass"><div class="screen">
+          <div class="boot" id="boot"><img src="jimmyos.webp" width="1400" height="406" alt="JimmyOS, in icy purple letters with a Santa hat"><span>Press A</span></div>
+          <ul class="menu" id="menu" hidden>
+            <li><a href="#note">A note from Geo</a></li>
+            <li><a href="#games">Games</a></li>
+            <li><a href="#start">Start here</a></li>
+            <li><a href="#hood">Under the hood</a></li>
+          </ul>
+        </div></div>
+      </div>
+      <div class="hinge"></div>
+      <div class="base">
+        <div class="pad"><button id="up" aria-label="Up">▲</button><button id="down" aria-label="Down">▼</button></div>
+        <div class="abxy"><span class="x" aria-hidden="true">X</span><span class="y" aria-hidden="true">Y</span><button class="b" id="b" aria-label="B, back">B</button><button class="a" id="a" aria-label="A, open">A</button></div>
+        <i class="stick l"></i><i class="stick r"></i>
+        <i class="pill" style="left:calc(50% - 40px)"></i><i class="pill" style="left:calc(50% + 6px)"></i>
+      </div>
+    </div>
+  </div>
+</header>
 
+<main>
+<section class="band note" id="note"><div class="in">
+  <h2>Hey Jimmy,</h2>
+  <p>We’re both gamers and we’re about the same age, so I made you a collection. Some of these games made an impact on me growing up. The rest are ones I’ve learned you like, or think you will.</p>
+  <p>I know you haven’t done much retro, and no emulation. That’s fine. Open it, pick something and press A.</p>
+  <p>Merry Christmas,</p>
+  <p class="sign" style="margin-top:.2em">Geo</p>
+</div></section>
+
+<section class="band games" id="games"><div class="in">
+  <h2>From SkiFree to Celeste</h2>
+  <p>A few of the stops along the way. There’s a lot more on the card.</p>
+  <ol id="list"></ol>
+</div></section>
+
+<section class="band start" id="start"><div class="in two">
+  <div>
+    <h2>New to retro? Start here</h2>
+    <dl>
+      <dt>Emulator</dt><dd>An app that acts like an old console, so that console’s games can run on this one.</dd>
+      <dt>ROM</dt><dd>An old cartridge or disc, saved as a file. An emulator plays it.</dd>
+      <dt>Port</dt><dd>A game made to run directly on this handheld, with no emulator. You’ll find these in the list called Ports.</dd>
+      <dt>JimmyOS</dt><dd>What the whole thing runs on. Yes, it’s named after you.</dd>
+    </dl>
+  </div>
+  <div>
+    <h2>The only buttons to learn</h2>
+    <dl class="keys">
+      <div><dt><span class="key red">A</span></dt><dd>Open a list or start a game</dd></div>
+      <div><dt><span class="key round">B</span></dt><dd>Go back</dd></div>
+      <div><dt><span class="key">Menu</span>+<span class="key">Start</span></dt><dd>Quit the game. Save inside the game first.</dd></div>
+      <div><dt><span class="key">Menu</span>+<span class="key">Vol</span></dt><dd>Screen brightness</dd></div>
+      <div><dt>Close the lid</dt><dd>It sleeps. Open it and carry on where you were.</dd></div>
+    </dl>
+  </div>
+</div></section>
+
+<section class="band hood" id="hood"><div class="in two">
+  <div>
+    <h2>For the electrical engineer</h2>
+    <p>The handheld is a Miyoo Flip. JimmyOS is a custom version of Zlyme, an open-source system built for this one device on mainline Linux.</p>
+    <p>Its developers reverse-engineered the hardware and wrote it all down, including why the power chip kept draining the battery while the thing was switched off. They fixed that.</p>
+    <div class="links"><a href="https://github.com/Zetarancio/Miyoo-Flip-Mainline-Linux-Reverse-Engineering">Read the hardware notes</a><a href="https://github.com/Zetarancio/zlyme">See Zlyme</a></div>
+  </div>
+  <dl class="spec">
+    <div><dt>Chip</dt><dd>Rockchip RK3566, four Cortex-A55 cores</dd></div>
+    <div><dt>Graphics</dt><dd>Mali-G52</dd></div>
+    <div><dt>Memory</dt><dd>1 GB LPDDR4</dd></div>
+    <div><dt>Screen</dt><dd>3.5-inch IPS, 640 × 480</dd></div>
+    <div><dt>Battery</dt><dd>3,000 mAh, with an RK817 power chip</dd></div>
+    <div><dt>Controls</dt><dd>Buttons on GPIO, sticks on a UART</dd></div>
+  </dl>
+</div></section>
+</main>
+
+<footer>
+  <img src="jimmyos.webp" width="1400" height="406" alt="JimmyOS" loading="lazy">
+  <p>Made for Jimmy by Geo, Christmas 2026</p>
+</footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+
+// Games: year, name, one line, then a 12 × 12 picture (one character per pixel).
+const ink={w:'#ffffff',i:'#a9dcff',p:'#cdb8ff',d:'#1b1446',r:'#e23a48',g:'#4fc48a',G:'#2a8a63',y:'#ffd35c',o:'#ff9a3d',b:'#3f8cff',n:'#9a6a45',s:'#b9bfd8'};
+const games=[
+[1991,'SkiFree','Ski downhill. Watch out for the yeti.','.....ww...../....wggw..../....gggg..../...wwgggw.../...gggggG.../..wwwggggw../..ggggggGG../.wwwgggggww./.gggggggGGG./.....nn...../.....nn...../wwwwwwwwwwww'],
+[1993,'Doom','Demons, shotguns and a lot of doors.','r..........r/rr........rr/.rrrrrrrrrr./.rrrrrrrrrr./.ryyrrrryyr./.rryyrryyrr./.rrrrrrrrrr./.rrrrddrrrr./..rwdwwdwr../..rddddddr../...rwrrwr.../....rrrr....'],
+[1995,'Space Cadet Pinball','The one that came with Windows.','....ssss..../..sswwwsss../..swwwsssss./.sswwssssss./.ssssssssss./.sssssssssd./..ssssssdd../...sssddd.../............/rrrr....rrrr/..rrrr.rrr../....rr.rr...'],
+[1998,'Half-Life','A physicist, a crowbar and a very bad day at work.','.......rrr../......rr.rr./......r...r./......rr..../.......rr.../......rr..../.....rr...../....rr....../...rr......./..rr......../.rrr......../.r.r........'],
+[1998,'Zelda: Ocarina of Time','A sword, a horse and some time travel.','..........ww/.........wis/........wis./.......wis../......wis.../.....wis..../.y..wis...../.yywis....../..yys......./..byyy....../.bb..yy...../bb..........'],
+[2007,'Portal','Two holes and a lot of physics.','..bb....oo../.biib..oyyo./.bddb..oddo./bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/bddddboddddo/.bddb..oddo./.biib..oyyo./..bb....oo..'],
+[2016,'Stardew Valley','Quit the office. Inherit a farm.','..g..gg..g../..gg.gg.gg../...gggggg.../....gGGg..../...wwwwww.../..wwwwwwpp../..wwwwwwpp../..wwwwwppp../...wwwppp.../....wppp..../.....pp...../......p.....'],
+[2018,'Celeste','Climb a mountain. Fall a lot. Keep going.','.....ww...../....wwww..../....wwii..../...wwwiii.../...wwiiib.../..wwiiibbb../..pwiibbbb../.ppppibbbbb./.pppppbbbbb./ppppppbbbbbb/ppppppbbbbbb/pppppbbbbbbb']];
+$('list').innerHTML=games.map(([y,n,t,px])=>`<li><svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${px.split('/').map((r,j)=>[...r].map((c,i)=>ink[c]?`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ink[c]}"/>`:'').join('')).join('')}</svg><div class="year">${y}</div><h3>${n}</h3><p>${t}</p></li>`).join('');
+
+// The drawn handheld: A opens, B goes back, the D-pad moves.
+const items=[...document.querySelectorAll('#menu a')];let at=0;
+const open=()=>!$('menu').hidden;
+const show=m=>{$('menu').hidden=!m;$('boot').hidden=m};
+const pick=n=>{at=(n+items.length)%items.length;items.forEach((e,i)=>e.classList.toggle('on',i===at))};
+const move=d=>{if(open())pick(at+d);else show(true)};
+pick(0);
+$('a').onclick=()=>open()?items[at].click():show(true);
+$('b').onclick=()=>show(false);
+$('up').onclick=()=>move(-1);
+$('down').onclick=()=>move(1);
+$('boot').onclick=()=>show(true);
+items.forEach((e,i)=>{e.onpointerenter=e.onfocus=()=>pick(i)});
+
+// Snow
+const c=$('flakes'),x=c.getContext('2d'),still=matchMedia('(prefers-reduced-motion:reduce)');
+let W,H,f=[],seen=true,last=0,raf=0;
+const draw=()=>{x.clearRect(0,0,W,H);x.fillStyle='#fff';for(const p of f){x.globalAlpha=p.a;x.beginPath();x.arc(p.x+Math.sin(p.y/60+p.k)*9,p.y,p.r,0,7);x.fill()}};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0);
+  f=Array.from({length:Math.min(150,W*H/6500|0)},()=>{const r=.8+Math.random()**2*3;return{x:Math.random()*W,y:Math.random()*H,r,k:Math.random()*6,a:.35+r/7}});draw()};
+const tick=t=>{raf=0;const dt=Math.min(50,t-last)/1000;last=t;for(const p of f){p.y+=(14+p.r*16)*dt;if(p.y>H+5){p.y=-5;p.x=Math.random()*W}}draw();go()};
+const go=()=>{if(!raf&&seen&&!still.matches)raf=requestAnimationFrame(tick)};
+const sizes=new ResizeObserver(()=>{if(c.clientWidth!==W||c.clientHeight!==H)size()});
+size();sizes.observe(c);
+const view=new IntersectionObserver(e=>{seen=e[0].isIntersecting;go()});view.observe(c);
+still.addEventListener('change',go);go();
+}
+</script>
 </body>
 </html>
