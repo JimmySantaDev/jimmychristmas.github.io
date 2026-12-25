@@ -89,12 +89,14 @@ button{appearance:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:m
 .start{background:var(--ice);color:var(--ink)}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px clamp(40px,7vw,96px)}
 dl{margin:28px 0 0}
+.list div,.care dl div{margin-bottom:18px}
+.care{grid-column:1/-1}
+.care dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 40px}
 dt{font:600 21px/1.25 Fredoka,system-ui,sans-serif;color:#4a2799}
-dd{margin:2px 0 20px;max-width:46ch}
-dd:last-child{margin-bottom:0}
+dd{margin:2px 0 0;max-width:46ch}
 .keys div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:13px 0;border-top:1px solid #7fbfe8}
 .keys div:last-child{border-bottom:1px solid #7fbfe8}
-.keys dt{color:var(--ink);display:flex;gap:6px;align-items:center;font-size:16px}
+.keys dt{color:var(--ink);display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:16px}
 .keys dd{margin:0}
 .key{background:var(--ink);color:#fff;border-radius:9px;padding:4px 11px;font-size:15px;font-weight:600;box-shadow:0 3px 0 #5b4d9c}
 .key.red{background:var(--red);color:#fff;box-shadow:0 3px 0 #7d0d19;border-radius:50%;width:32px;padding:4px 0;text-align:center}
@@ -110,7 +112,7 @@ footer .credit{margin-top:4px;font-size:15px}
  .hero p{margin-inline:auto}
  .two{grid-template-columns:minmax(0,1fr)}
 }
-@media(max-width:400px){.keys div{grid-template-columns:132px minmax(0,1fr)}}
+@media(max-width:480px){.keys div{grid-template-columns:minmax(0,1fr);gap:6px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
@@ -176,24 +178,42 @@ footer .credit{margin-top:4px;font-size:15px}
 
 <section class="band start" id="start"><div class="in two">
   <div>
-    <h2>Finding your way around</h2>
-    <dl>
-      <dt>Ports</dt><dd>The first list on the main menu. Every game above is in it.</dd>
-      <dt>Recently Played</dt><dd>The quickest way back to whatever you had going.</dd>
-      <dt>Tools</dt><dd>Settings, a file browser, a music player, and Moonlight for streaming games from a PC.</dd>
-      <dt>Wi-Fi</dt><dd>Off to save battery. Switch it on in Settings when you want it.</dd>
-      <dt>Charging</dt><dd>Use the lower USB-C port. The light goes red while it charges.</dd>
+    <h2>Where everything is</h2>
+    <dl class="list">
+      <div><dt>Ports</dt><dd>First on the main menu. Every game above is in here.</dd></div>
+      <div><dt>Recently Played</dt><dd>Jump back into whatever you had going.</dd></div>
+      <div><dt>Tools</dt><dd>Everything that isn’t a game. The rest of this list is in here.</dd></div>
+      <div><dt>Settings</dt><dd>Wi-Fi, Bluetooth, brightness, screen timeout, stick calibration and system updates.</dd></div>
+      <div><dt>PortMaster</dt><dd>A catalogue of more games to install over Wi-Fi. Some are free, and some need files from a copy you own.</dd></div>
+      <div><dt>Music Player</dt><dd>Your own music, podcasts and online radio.</dd></div>
+      <div><dt>Moonlight</dt><dd>Streams games from a gaming PC on your network.</dd></div>
+      <div><dt>Files and USB Transfer</dt><dd>Browse the card on the Flip, or plug it into a computer and copy things across.</dd></div>
     </dl>
   </div>
   <div>
-    <h2>Buttons worth knowing</h2>
+    <h2>Handy buttons</h2>
     <dl class="keys">
       <div><dt><span class="key red">A</span><span class="key round">B</span></dt><dd>Open and back. Same places as on your Switch.</dd></div>
       <div><dt><span class="key">Select</span>+<span class="key">Start</span></dt><dd>Quit a game in Ports. Save in the game first.</dd></div>
+      <div><dt><span class="key">Menu</span>+<span class="key">Start</span></dt><dd>Close anything else that’s running</dd></div>
       <div><dt><span class="key">Menu</span></dt><dd>Quick settings, from the main menu</dd></div>
       <div><dt><span class="key">Menu</span>+<span class="key">Vol</span></dt><dd>Screen brightness</dd></div>
-      <div><dt>Close the lid</dt><dd>It sleeps. Open it and carry on where you were.</dd></div>
+      <div><dt><span class="key">Menu</span>+<span class="key">Y</span></dt><dd>Performance options for the highlighted game</dd></div>
+      <div><dt><span class="key">Power</span></dt><dd>A short press puts it to sleep</dd></div>
+      <div><dt>Nintendo 64 games</dt><dd>Z is <span class="key">L2</span>, R is <span class="key">R2</span>, and the C buttons are the right stick</dd></div>
       <div><dt>Fallout 1 and 2</dt><dd>Left stick moves the cursor, <span class="key">R1</span> clicks</dd></div>
+      <div><dt>GTA III</dt><dd>The bottom button confirms, like on your PS5</dd></div>
+    </dl>
+  </div>
+  <div class="care">
+    <h2>Looking after it</h2>
+    <dl>
+      <div><dt>Sleep</dt><dd>Close the lid mid-game and open it to carry on. Left alone, the screen turns off after a minute and it sleeps two minutes later.</dd></div>
+      <div><dt>Charging</dt><dd>Use the lower USB-C port. The light is green when it’s on, red while charging, and flashes when the battery is low.</dd></div>
+      <div><dt>Wi-Fi</dt><dd>Off by default to save battery. The games above play without it. For copying files, SSH and Samba are in Settings, under Network. Set your own passwords first.</dd></div>
+      <div><dt>Sound</dt><dd>Plug in headphones and the speaker switches off. Bluetooth headphones pair in Settings.</dd></div>
+      <div><dt>Sticks</dt><dd>If one drifts, recalibrate it in Settings, under System, then Joysticks. Rumble strength is there too.</dd></div>
+      <div><dt>SD cards</dt><dd>The right-hand card holds the system and the games, so leave it in. The left slot is free for a second card.</dd></div>
     </dl>
   </div>
 </div></section>
