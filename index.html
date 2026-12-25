@@ -95,7 +95,10 @@ button{appearance:none;border:0;padding:0;margin:0;cursor:pointer;touch-action:m
 .series li p{font-size:16px;line-height:1.45;margin-top:4px;color:#ece4ff}
 .sub{font-size:26px;margin-top:48px;padding-top:36px;border-top:2px solid #7d58d6}
 #small{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px 32px;margin-top:20px}
-.games .also{margin-top:44px;padding-top:24px;border-top:2px solid #5a76d0;max-width:none}
+#also{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:18px 32px}
+.games #also li{grid-template-columns:48px minmax(0,1fr);align-items:center;gap:14px}
+#also b{font:600 17px/1.25 Fredoka,system-ui,sans-serif;color:#fff}
+.games .sub{border-color:#5a76d0;margin:44px 0 0;font-size:26px}
 .year{font-size:20px;line-height:1;font-weight:600;color:var(--ice)}
 .games h3{margin:3px 0 3px;font-size:20px}
 .games li p{font-size:16px;line-height:1.45;color:#ece4ff}
@@ -107,6 +110,9 @@ dl{margin:28px 0 0}
 .list div,.care dl div{margin-bottom:18px}
 .care{grid-column:1/-1}
 .care dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px 40px}
+dl:not(.keys)>div{display:grid;grid-template-columns:48px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:14px}
+.band dl svg,.band #also svg{display:block;width:48px;height:48px}
+.band dl svg{grid-row:1/3}
 dt{font:600 21px/1.25 Fredoka,system-ui,sans-serif;color:#4a2799}
 dd{margin:2px 0 0;max-width:46ch}
 .keys div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;padding:13px 0;border-top:1px solid #7fbfe8}
@@ -203,7 +209,8 @@ footer .credit{margin-top:4px;font-size:15px}
   <h2>One of a kind</h2>
   <p>Games that stand on their own, oldest first.</p>
   <ol id="list"></ol>
-  <p class="also"><b>Also on the card:</b> Diddy Kong Racing, Ecco the Dolphin, Fantastic Dizzy, Gunstar Heroes, The Lion King, The Lost Vikings, Micro Machines, Phantasy Star IV, Rock N’ Roll Racing, Shinobi III, SimCity, Super Monkey Ball Jr., Top Gear, Toy Story and Zombies Ate My Neighbors.</p>
+  <h3 class="sub">Also on the card</h3>
+  <ul id="also"></ul>
 </div></section>
 
 <section class="band start" id="start"><div class="in two">
@@ -333,11 +340,74 @@ const small=[
  ["Tecmo Bowl","Tecmo Bowl and Super Bowl"],
  ["Tetris","Tetris, Tetris 2 and Apotris"]
 ];
+// Pictures for every other list, by the name shown beside them.
+const icons={
+ "Platformers":".yyyyyyyyyy./yoyyyyyyyyoy/yyyyddddyyyy/yyyddyyddyyy/yyyddyyddyyy/yyyyyyyddyyy/yyyyyyddyyyy/yyyyyddyyyyy/yyyyyyyyyyyy/yyyyyddyyyyy/yoyyyyyyyyoy/.oooooooooo.",
+ "Sports and parties":"...rr......./...rrrr...../...rrrrrr.../...rrrrrrrr./...rrrrrr.../...rrrr...../...ss......./...ss......./...ss....ww./...ss....ww./gggggggggggg/.GGGGGGGGGG.",
+ "Yoshi and Luigi":"....wwww..../...wwwwww.../..wwwggwww../..wwwggwww../.wwwwwwwwww./.wggwwwwggw./.wggwwwwggw./.wwwwggwwww./.wwwwggwwww./..wwwwwwws../...wwwwss.../....ssss....",
+ "Puzzles and pinball":"...yyyy...../..yyyyyy..../..yyyyyy..../...yyyy...../bbbbyybbbbbb/bbbbbbbbbbbb/bbbbbbbbbbyy/bbbbbbbbbyyy/bbbbbbbbbyyy/bbbbbbbbbbyy/bbbbbbbbbbbb/bbbbbbbbbbbb",
+ "Advance Wars":"............/............/....rrrr..../...rrrrrr.../...rwrrrrsss/...rrrrrr.../.rrrrrrrrrr./rrrrrrrrrrrr/dddddddddddd/dsddsddsddsd/.dddddddddd./............",
+ "Battletoads":".ww......ww./wwww....wwww/wdww....wwdw/wwwwggggwwww/.gggggggggg./gggggggggggg/gggggggggggg/gddddddddddg/ggwwddddwwgg/gggggggggggg/.GggggggggG./...GGGGGG...",
+ "Dragon Warrior":".....bb...../.....bb...../....bbbb..../....biib..../...bbbbbb.../..bbiibbbb../.bbiibbbbbb./.bwdbbbbdwb./.bbbbbbbbbb./.bbrrrrrrbb./..bbbrrbbb../...bbbbbb...",
+ "DuckTales":"....dddd..../...dddddd.../...ddrrdd.../...dddddd.../.dddddddddd./............/...yyyyyy.../..yyyddyyy../.yyyyyyyyyy./yyoyyyyyyoyy/yyyyoyyyyyyy/.oooooooooo.",
+ "Earthworm Jim":".....rrrr.../....rrrrrr../....rwwrww../....rwdrwd../....rrrrrr../.....rRRr.../.....rrrr.../....rRRr..../....rrrr..../..wwwwwwww../.wwbbwwbbww./.wwwwwwwwww.",
+ "Fire Emblem":".....r....../.....rr...../...r.rrr..../..rr.rrrr.../..rrrrrorr../.rrroorrorr./.rroooooorr./rrooyyoooorr/rroyyyyyoorr/.rrywwyyorr./..rrwwwyrr../...rrrrrr...",
+ "Golden Sun":".....yy...../.y...yy...y./..y......y../....yyyy..../...yyyyyy.../yy.yywwyy.yy/yy.yywwyy.yy/...yyyyyy.../....yyyy..../..y......y../.y...yy...y./.....yy.....",
+ "Metal Gear":"............/nnnnnnnnnnnn/nooooonooooo/nnnnnnnnnnnn/nnnndddnnnnn/nnndwdwdnnnn/nnnndddnnnnn/nnnnnnnnnnnn/nnnnnnnnnnnn/nonnnnnnnnon/nnnnnnnnnnnn/............",
+ "Mortal Kombat":"...yyyyyy.../..yyyyyyyy../.yydddddryy./yydddddrrdyy/yyddddrrddyy/yydddrrdddyy/yyddrrrdddyy/yydrrrrrddyy/yydrddrrddyy/.yydddddryy./..yyyyyyyy../...yyyyyy...",
+ "Ninja Gaiden":".....ss...../.....ss...../....ssss..../....swws..../.sssswwssss./sswwwddwwwss/sswwwddwwwss/.sssswwssss./....swws..../....ssss..../.....ss...../.....ss.....",
+ "Punch-Out!!":"...rrrrrr.../..rrrrrrrr../.rrrwrrrrrr./.rrwrrrrrrr./.rrrrrrrrrrr/.rrrrrrrrrrr/.rrrrrrrrrr./..rrrrrrrr../...RRRRRR.../...wwwwww.../...wwwwww.../...wwwwww...",
+ "Road Rash":"...bbbbbb.../..bbbbbbbb../.bbwbbbbbbb./.bwbbbbbbbb./.bbbbbddddd./.bbbbdiiiid./.bbbbdiiidd./.bbbbbddddd./.bbbbbbbbbb./..bbbbbbbb../...bbb..bb../............",
+ "Streets of Rage":"....sss...../....sis...../....sss...../...nnnnn..../..nnnnnnnn../.nnooonnnnnn/nnoooonnnnnn/nnooonnnnnn./nnnnnnnnnnn./.nnnnnnnnnn./..nnnnnnnn../............",
+ "Tecmo Bowl":"............/.......nnnnn/.....nnnnnwn/...nnnnnnnnn/..nnnnwnwnn./.nnnnnnwnnnn/.nnnnwnwnnn./nnnnnnwnnnn./nnnnnnnnnn../nwnnnnnnn.../nnnnnnn...../............",
+ "Diddy Kong Racing":".nn........./.nn.......bb/.nnwwddwwdd./.nnwwddwwdd./.nnddwwddww./.nnddwwddww./.nnwwddwwdd./.nnwwddwwdd./.nn........./.nn........./.nn........./.nn.........",
+ "Ecco the Dolphin":"............/......b...../.....bbb..../...bbbbbbb../..bbbbbbbbb./.bbbdbbbbbbb/bbbbbbbwwbbb/..wwwwww..bb/....bb....bb/.........bbb/ii..iii..ii./iiiiiiiiiiii",
+ "Fantastic Dizzy":"...wwwwww.../..wwwwwwww../..wwdwwdww../..wwdwwdww../rrwwwwwwwwrr/rrwwwwwwwwrr/..wwdwwdww../..wwwddwww../...wwwwww.../....wwww..../..rr....rr../.rrr....rrr.",
+ "Gunstar Heroes":"............/........y.../rr.....yy.yy/rrrrrrrryyy./rwwwwrrrwwyy/rrrrrrrryyy./rrrrrr.yy.yy/..dd..d.y.../..dd..d...../..ddddd...../..dd......../............",
+ "The Lion King":"...nnnnnn.../..nnnnnnnn../.nnooooooonn/nnooooooonnn/nnodoooodonn/nnooooooonnn/nnoooddooonn/nnoyyddyyonn/nnoyyyyyyonn/.nnoyddyonn./..nnooonnn../...nnnnnn...",
+ "The Lost Vikings":".w........w./ww........ww/ww.ssssss.ww/wwssssssssww/.wssssssssw./..ssssssss../..yyyyyyyy../..oodoodoo../..oooooooo../..rrrrrrrr../..rrrddrrr../...rrrrrr...",
+ "Micro Machines":"............/....yyyyy.../...yyiiiyy../..yyyiiiiyy./yyyyyyyyyyyy/yyyyyyyyyyyy/yrryyyyyyrry/.ddd....ddd./.dsd....dsd./.ddd....ddd./............/............",
+ "Phantasy Star IV":"..w......w../.www......../..w..pppp.../....ppbbpp../...ppbbbbpp./yy.pbbbbbbp./.yypbbbbbbyy/...yybbbyyy./...ppyyyypp./....pppppp../.w...pppp..w/............",
+ "Rock N’ Roll Racing":".........oo./........dd../........nn../.......nn.../..rrr..nn.r./.rrrrrnnrrr./.rrrrrnrrrr./..rrrdddrrr./..rrrrrrrr../.rrrrsssrrrr/.rrrrrrrrrrr/..rrrr.rrrr.",
+ "Shinobi III":"...dddddd.../..dddddddd../.dddddddddd./.doooooooodr/.dowdoowdodr/.dooooooood./.dddddddddd./.dddddddddd./.dddddddddd./..dddddddd../...rrrrrr.../..rrrrrrrr..",
+ "SimCity":"......ss..../......ss..../.bbb..ssss../.byb..sysy../.bbb..ssss../.bybooosyyy./.bbboyoyyyyy/.byboooydydy/.bbboyoyyyyy/.byboooydydy/.bbbboooyyyy/gggggggggggg",
+ "Super Monkey Ball Jr.":"...iiiiii.../..iwwnnnni../.iwwnnnnnni./iwwnoonoonni/iwnnodnodnni/innnooooonni/innoooooooni/innooddddoni/innnooooonni/.innnnnnnni./..iinnnnii../...iiiiii...",
+ "Top Gear":"............/............/.....rrrr.../....rrdddr../.r.rrrdddrr./rrrrrrrrrrrr/wwwwwwwwwwww/rrrrrrrrrrrr/.dddrrrrddd./.dsd....dsd./.ddd....ddd./............",
+ "Toy Story":"..nnnnnnnn../.nnnnnnnnnn./..nnnnnnnn../..rrrrrrrr../nnnnnnnnnnnn/.nnnnnnnnnn./.....yy...../..y.yyyy.y../..yyyyyyyy../...yyyyyy.../...yyyyyy.../....y..y....",
+ "Zombies Ate My Neighbors":"..dddddd..../.dddddddd.../.ggggggggg../.gwwggwwgg../.gwdggdwgg../.ggggggggg../.gggGGgggg../.gdwdwdwdg../.gdddddddg../.gwdwdwdgg../..ggggggg.../...rrrrr....",
+ "Ports":"............/.dddddddddd./dddddddddddd/ddwddddddrdd/dwwwddddrdrd/ddwddddddrdd/dddddddddddd/dddddddddddd/dddd....dddd/ddd......ddd/.d........d./............",
+ "The console lists":".pppppppppp./.pwwwwwwwwp./.pwggggggwp./.pwgGGgggwp./.pwggggggwp./.pwwwwwwwwp./.pppppppppp./.ppdppppprp./.pdddpprppp./.ppdppppppp./.pppppddppp./.pppppppppp.",
+ "Recently Played":"...dddddd.../..dwwwwwwd../.dwwwwdwwwd./dwwwwwdwwwwd/dwwwwwdwwwwd/dwwwwwdwwwwd/dwwwwwddddwd/dwwwwwwwwwwd/dwwwwwwwwwwd/.dwwwwwwwwd./..dwwwwwwd../...dddddd...",
+ "Tools":"..dd....dd../.dd......dd./.dd......dd./.ddd....ddd./..dddddddd../....dddd..../....rrrr..../....rrrr..../....rrrr..../....rrrr..../....rrrr..../....RRRR....",
+ "Settings":"....bbbb..../.bb.bbbb.bb./.bbbbbbbbbb./..bbbwwbbb../bbbbwwwwbbbb/bbbwwwwwwbbb/bbbwwwwwwbbb/bbbbwwwwbbbb/..bbbwwbbb../.bbbbbbbbbb./.bb.bbbb.bb./....bbbb....",
+ "PortMaster":".....rr...../....r..r..../.....rr...../.....dd...../..dddddddd../.....dd...../.....dd...../d....dd....d/dd...dd...dd/.dd..dd..dd./..dddddddd../....dddd....",
+ "Music Player":"....rrrrrrrr/....rrrrrrrr/....rr....rr/....rr....rr/....rr....rr/....rr....rr/....rr....rr/.rrrrr.rrrrr/rrrrrrrrrrrr/rrrrr.rrrrr./.rrr...rrr../............",
+ "Moonlight":"....yyyy..../..yyyyy...../.yyyyy....w./.yyyy....www/yyyyy.....w./yyyyy......./yyyyyy....../yyyyyyy....y/.yyyyyyyyyyy/.yyyyyyyyyy./..yyyyyyyy../....yyyy....",
+ "Files and USB Transfer":"............/.oooo......./oooooo....../ooooooooooo./yyyyyyyyyyyy/yyyyyyyyyyyy/yyyyyyyyyyyy/yyyyyyyyyyyy/yyyyyyyyyyyy/yyyyyyyyyyyy/.oooooooooo./............",
+ "Sleep":".....bbbbbbb/.........bb./........bb../.......bb.../......bb..../.....bbbbbbb/bbbbb......./...bb......./..bb......../.bb........./bbbbb......./............",
+ "Charging":".......oo.../......oyo.../.....oyyo.../....oyyo..../...oyyyoooo./..oyyyyyyyo./..ooooyyyo../.....oyyo.../....oyyo..../....oyo...../....oo....../............",
+ "Wi-Fi":"............/...bbbbbb.../.bbbbbbbbbb./bbb......bbb/b..bbbbbb..b/..bbbbbbbb../..bb....bb../....bbbb..../....bbbb..../............/.....bb...../.....bb.....",
+ "Sound":"...dddddd.../..dd....dd../.dd......dd./.d........d./.d........d./rrr......rrr/rrrr....rrrr/rrrr....rrrr/rrrr....rrrr/rrrr....rrrr/rrr......rrr/............",
+ "Sticks":"...dddddd.../..dddddddd../..dppppppd../..dddddddd../...dddddd.../.....ss...../.....ss...../..ssssssss../.dddddddddd./dddddddddddd/dddddddddddd/.dddddddddd.",
+ "SD cards":"..bbbbbbbb../..bybybybyb./..bybybybyb./.bbbbbbbbbb./.bbbbbbbbbb./.bwwwwwwwwb./.bwwwwwwwwb./.bwddddddwb./.bwwwwwwwwb./.bwddddwwwb./.bwwwwwwwwb./.bbbbbbbbbb.",
+ "Role-playing":"...........w/.........www/.......wwwi./.....wwwwis./...wwwwwis../.wwwwwwiww../wwwwwwiwww../..wwwiwww.../....iswww.../....s.ww..../....s..w..../............",
+ "Mario Kart":"........nn../........ny../........yy../.......yyy../.......yyo../......yyyo../.....yyyyo../....yyyyo.../..yyyyyoo.../.yyyyyoo..../nyyyooo...../.nooo.......",
+ "Banjo":".....yy...../....yyyy..../....yyyy..../yyyyyyyyyyy./ywyyyyyyyyy./ywyyyyyyyyoo/yyyyyyyyyooo/yyyyyyyyyyo./yyyyyyyyyyo./yyyy..yyyyo./yyyo..oyyyo./oooo..ooooo.",
+ "Celeste":".....ww...../....wwww..../....wwii..../...wwwiii.../...wwiiib.../..wwiiibbb../..pwiibbbb../.ppppibbbbb./.pppppbbbbb./ppppppbbbbbb/ppppppbbbbbb/pppppbbbbbbb",
+ "Fallout":"...ssssss.../..s.ssss.s../.ssrrrrrrss./s.rrwwwwrr.s/ssrwwrrwwrss/ssrwrrrrrrss/ssrwrrrrrrss/ssrwwrrwwrss/s.rrwwwwrr.s/.ssrrrrrrss./..s.ssss.s../...ssssss...",
+ "Grand Theft Auto":"....wwww..../....wddw..../..yyyyyyyy../.yiiiyyiiiy./.yiiiyyiiiy./yyyyyyyyyyyy/wyyyyyyyyyyw/yydwdwdwdwyy/yywdwdwdwdyy/yyyyyyyyyyyy/.ddd....ddd./.ddd....ddd.",
+ "Quake":".....o....../....oo....../....oyo...../...oyyo...../...oywyo..../...oywyo..../....oyo...../...nnnnn..../....nsn...../....nnn...../.....n....../.....n......",
+ "Star Fox":".....ww...../.....ww...../....wwww..../....wbbw..../....wbbw..../...wwbbww.../b..wwwwww..b/b.swwwwwws.b/bsswwsswwssb/bss.wssw.ssb/b....oo....b/.....yy.....",
+ "Tetris":"....pppp..../....pppp..../.....pp...../.....pp...../............/............/bbbb....oooo/bbbb....oooo/bb.rrrrgg.oo/bb.rrrrgg.oo/yyyyrrgggggg/yyyyrrgggggg"
+};
+const also=["Diddy Kong Racing", "Ecco the Dolphin", "Fantastic Dizzy", "Gunstar Heroes", "The Lion King", "The Lost Vikings", "Micro Machines", "Phantasy Star IV", "Rock N’ Roll Racing", "Shinobi III", "SimCity", "Super Monkey Ball Jr.", "Top Gear", "Toy Story", "Zombies Ate My Neighbors"];
 const cart='............/.ssssssssss./.ssssssssss./.spppppppps./.spwwppppps./.spwppppdps./.sppppppdps./.spppppddps./.spppppppps./.ssssssssss./..s.s.s.ss../............';
 const pic=px=>`<svg viewBox="0 0 12 12" shape-rendering="crispEdges" aria-hidden="true">${px.split('/').map((r,j)=>[...r].map((c,i)=>ink[c]?`<rect x="${i}" y="${j}" width="1.02" height="1.02" fill="${ink[c]}"/>`:'').join('')).join('')}</svg>`;
 $('mario').insertAdjacentHTML('afterbegin',pic('.....yy...../.....yy...../....yyyy..../....yyyy..../yyyyyyyyyyyy/.yyydyydyyy./..yydyydyy../...yyyyyy.../..yyyyyyyy../..yyyooyyy../.yyoo..ooyy./.oo......oo.'));
 $('series-list').innerHTML=series.map(([n,y,p,g])=>`<li>${pic(p)}<div><h3>${n}</h3><div class="span">${y}</div><p>${g.join(', ')}</p></div></li>`).join('');
 $('small').innerHTML=small.map(([n,g])=>`<div><dt>${n}</dt><dd>${g}</dd></div>`).join('');
+$('also').innerHTML=also.map(n=>`<li>${pic(icons[n]||cart)}<b>${n}</b></li>`).join('');
+document.querySelectorAll('dl:not(.keys)>div').forEach(e=>e.insertAdjacentHTML('afterbegin',pic(icons[e.querySelector('dt').textContent]||cart)));
 $('list').innerHTML=games.sort((a,b)=>a[0]-b[0]).map(([y,n,t,px=cart])=>`<li>${pic(px)}<div><div class="year">${y}</div><h3>${n}</h3><p>${t}</p></div></li>`).join('');
 
 // The drawn handheld: A opens, B goes back, the D-pad moves.
